@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>《沒有校規的世界》— 日漫校園模擬遊戲</title>
+  <title>《沒有校規的世界》— 日式彩色漫畫校園模擬遊戲</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
       --ink: #18181b;
       --paper: #fffdf5;
-      --accent-yellow: #facc15;
-      --accent-red: #ef4444;
-      --accent-blue: #2563eb;
-      --accent-teal: #0d9488;
+      --manga-yellow: #facc15;
+      --manga-red: #ef4444;
+      --manga-blue: #2563eb;
+      --manga-cyan: #06b6d4;
     }
 
     * {
@@ -20,137 +20,168 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
       font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       background-color: #fef9e7;
-      background-image: radial-gradient(rgba(24, 24, 27, 0.1) 1.2px, transparent 1.2px);
-      background-size: 16px 16px;
+      background-image:
+        radial-gradient(rgba(24, 24, 27, 0.11) 1.25px, transparent 1.25px),
+        linear-gradient(135deg, rgba(250, 204, 21, 0.08) 25%, transparent 25%);
+      background-size: 16px 16px, 48px 48px;
       color: var(--ink);
       overflow-x: hidden;
     }
 
-    .manga-panel {
+    /* Japanese Manga Frame & Screentone Styles */
+    .manga-frame {
       background: #ffffff;
       border: 3px solid var(--ink);
       box-shadow: 5px 5px 0 var(--ink);
-      border-radius: 10px;
+      border-radius: 6px;
       position: relative;
     }
 
-    .manga-panel-sm {
+    .manga-frame-sm {
       background: #ffffff;
       border: 2.5px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
-      border-radius: 8px;
+      border-radius: 6px;
+    }
+
+    .manga-tag {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 900;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      transform: skewX(-7deg);
+    }
+    .manga-tag > span {
+      transform: skewX(7deg);
     }
 
     .manga-btn {
       border: 2.5px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
       cursor: pointer;
       user-select: none;
     }
-
     .manga-btn:hover:not(:disabled) {
       transform: translate(-1px, -1px);
       box-shadow: 4px 4px 0 var(--ink);
     }
-
     .manga-btn:active:not(:disabled) {
       transform: translate(2px, 2px);
       box-shadow: 1px 1px 0 var(--ink);
     }
-
     .manga-btn:disabled {
-      opacity: 0.5;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .halftone-yellow {
+    .screentone-yellow {
       background-color: #fef08a;
-      background-image: radial-gradient(rgba(234, 88, 12, 0.18) 1.5px, transparent 1.5px);
-      background-size: 10px 10px;
+      background-image: radial-gradient(rgba(234, 88, 12, 0.22) 1.5px, transparent 1.5px);
+      background-size: 9px 9px;
     }
-
-    .halftone-blue {
+    .screentone-blue {
       background-color: #dbeafe;
-      background-image: radial-gradient(rgba(37, 99, 235, 0.16) 1.5px, transparent 1.5px);
-      background-size: 10px 10px;
+      background-image: radial-gradient(rgba(37, 99, 235, 0.18) 1.5px, transparent 1.5px);
+      background-size: 9px 9px;
     }
-
-    .halftone-red {
+    .screentone-red {
       background-color: #fee2e2;
-      background-image: radial-gradient(rgba(220, 38, 38, 0.2) 1.5px, transparent 1.5px);
-      background-size: 10px 10px;
+      background-image: radial-gradient(rgba(220, 38, 38, 0.24) 1.5px, transparent 1.5px);
+      background-size: 9px 9px;
+    }
+    .screentone-ink {
+      background-color: #18181b;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px);
+      background-size: 8px 8px;
     }
 
-    .manga-title-shadow {
-      text-shadow: 3px 3px 0 #18181b, -1.5px -1.5px 0 #18181b, 1.5px -1.5px 0 #18181b, -1.5px 1.5px 0 #18181b;
+    .manga-title-stroke {
+      text-shadow:
+        3px 3px 0 #18181b,
+        -1.5px -1.5px 0 #18181b,
+        1.5px -1.5px 0 #18181b,
+        -1.5px 1.5px 0 #18181b,
+        0 4px 0 #18181b;
     }
 
-    .speech-bubble {
+    .manga-speech {
       position: relative;
-      background: #fff;
+      background: #ffffff;
       border: 2.5px solid var(--ink);
       border-radius: 14px;
       box-shadow: 3px 3px 0 var(--ink);
     }
-
-    .chaos-danger {
-      animation: chaosPulse 1.4s infinite;
+    .manga-speech::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 22px;
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-right: 2.5px solid var(--ink);
+      border-bottom: 2.5px solid var(--ink);
+      transform: rotate(45deg);
     }
 
-    @keyframes chaosPulse {
-      0%, 100% { box-shadow: 5px 5px 0 #18181b, 0 0 0 0 rgba(239, 68, 68, 0.45); }
-      50% { box-shadow: 5px 5px 0 #18181b, 0 0 0 8px rgba(239, 68, 68, 0); }
-    }
-
-    @keyframes sfxPop {
-      0% { transform: scale(0.4) rotate(-12deg); opacity: 0; }
-      35% { transform: scale(1.18) rotate(-5deg); opacity: 1; }
+    @keyframes sfxBurst {
+      0% { transform: scale(0.35) rotate(-14deg); opacity: 0; }
+      35% { transform: scale(1.2) rotate(-5deg); opacity: 1; }
       75% { transform: scale(1) rotate(-3deg); opacity: 1; }
-      100% { transform: scale(1.1) translateY(-24px) rotate(2deg); opacity: 0; }
+      100% { transform: scale(1.12) translateY(-28px) rotate(3deg); opacity: 0; }
     }
-
     .sfx-floating {
-      animation: sfxPop 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: sfxBurst 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       pointer-events: none;
     }
 
-    @keyframes slideInUp {
-      from { transform: translateY(14px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+    @keyframes popIn {
+      from { transform: translateY(10px) scale(0.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .anim-pop {
+      animation: popIn 0.22s ease-out;
     }
 
-    .anim-slide-up {
-      animation: slideInUp 0.28s ease-out;
+    @keyframes shakeStage {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-4px, 2px); }
+      40% { transform: translate(4px, -2px); }
+      60% { transform: translate(-3px, -2px); }
+      80% { transform: translate(3px, 2px); }
     }
-
-    .speedlines-overlay {
-      background: repeating-conic-gradient(
-        from 0deg,
-        transparent 0deg 8deg,
-        rgba(239, 68, 68, 0.08) 8deg 9.5deg
-      );
-      pointer-events: none;
+    .stage-shake {
+      animation: shakeStage 0.32s ease-in-out;
     }
 
     .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     .custom-scroll::-webkit-scrollbar-track {
       background: #f4f4f5;
     }
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: #71717a;
+      background: #52525b;
       border-radius: 999px;
     }
 
     .stat-bar-fill {
-      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Full-viewport locked gameplay layout for zero-scroll mobile experience */
+    .game-viewport {
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
     }
   </style>
 </head>
@@ -160,89 +191,92 @@
   <div id="sfx-layer" class="fixed inset-0 pointer-events-none z-50 flex items-center justify-center overflow-hidden"></div>
 
   <!-- Toast Layer -->
-  <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92vw] max-w-md pointer-events-none"></div>
-
-  <!-- Chaos Screen Edge Overlay -->
-  <div id="chaos-overlay" class="fixed inset-0 speedlines-overlay opacity-0 transition-opacity duration-500 z-30"></div>
+  <div id="toast-container" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-1.5 w-[90vw] max-w-sm pointer-events-none"></div>
 
   <!-- ========================================================= -->
-  <!-- SCREEN 1: TITLE / COVER SCREEN                            -->
+  <!-- SCREEN 1: JAPANESE MANGA COVER / TITLE SCREEN             -->
   <!-- ========================================================= -->
-  <section id="screen-title" class="flex-1 flex items-center justify-center p-3 sm:p-6">
-    <div class="w-full max-w-4xl manga-panel overflow-hidden bg-white anim-slide-up">
-      <!-- Top Cover Art -->
-      <div class="relative w-full aspect-[16/9] max-h-[360px] overflow-hidden border-b-[3px] border-zinc-900 bg-zinc-900">
+  <section id="screen-title" class="flex-1 flex items-center justify-center p-2.5 sm:p-5">
+    <div class="w-full max-w-4xl manga-frame overflow-hidden bg-white anim-pop">
+      <!-- Manga Cover Splash -->
+      <div class="relative w-full aspect-[16/9] max-h-[340px] overflow-hidden border-b-[3px] border-zinc-900 bg-zinc-900">
         <img id="cover-art" src="images/cover.jpg" alt="沒有校規的世界日漫封面" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
-        <div class="absolute top-3 left-3 flex flex-wrap gap-2">
-          <span class="px-3 py-1 bg-yellow-300 text-zinc-900 font-black text-xs sm:text-sm border-2 border-zinc-900 shadow-[2px_2px_0_#18181b] -rotate-2">
-            日漫校園模擬體驗
-          </span>
-          <span class="px-3 py-1 bg-white text-zinc-900 font-bold text-xs sm:text-sm border-2 border-zinc-900 shadow-[2px_2px_0_#18181b]">
-            全班 35 人同步模擬
-          </span>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+        <!-- Top Manga Magazine Badges -->
+        <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+          <div class="manga-tag bg-yellow-300 text-zinc-900 px-2.5 py-0.5 text-[11px] sm:text-xs">
+            <span>第1卷・全彩日漫模擬</span>
+          </div>
+          <div class="manga-tag bg-white text-zinc-900 px-2.5 py-0.5 text-[11px] sm:text-xs">
+            <span>全班 35 人同步演繹</span>
+          </div>
         </div>
-        <button id="btn-mute-title" type="button" class="absolute top-3 right-3 manga-btn bg-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1">
+        <button id="btn-mute-title" type="button" class="absolute top-2.5 right-2.5 manga-btn bg-white px-2.5 py-1 rounded text-xs font-black flex items-center gap-1">
           <span class="mute-icon">🔊</span> 音效
         </button>
-        <div class="absolute bottom-3 left-4 right-4 text-white">
-          <h1 class="text-3xl sm:text-5xl font-black tracking-tight manga-title-shadow text-yellow-300 leading-tight">
+        <!-- Manga Title Banner -->
+        <div class="absolute bottom-2.5 left-3 right-3 text-white">
+          <div class="inline-block bg-red-600 text-white text-[10px] sm:text-xs font-black px-2 py-0.5 border-2 border-zinc-900 -skew-x-6 mb-1">
+            ★ 互動校園法治體驗 ★
+          </div>
+          <h1 class="text-2xl sm:text-5xl font-black tracking-tight manga-title-stroke text-yellow-300 leading-none">
             《沒有校規的世界》
           </h1>
-          <p class="mt-1 text-sm sm:text-base font-bold text-white drop-shadow">
-            假如今日全校取消所有校規，你的每個選擇，會把你與校園帶往怎樣的未來？
+          <p class="mt-1 text-xs sm:text-sm font-bold text-white drop-shadow">
+            假如今日全校取消校規，你會守護秩序，還是被失控的校園吞噬？
           </p>
         </div>
       </div>
 
-      <!-- Setup Form -->
-      <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-        <div class="md:col-span-7 space-y-4">
-          <div class="halftone-yellow p-3.5 rounded-lg border-2 border-zinc-900">
-            <label for="input-player-name" class="block text-sm font-black mb-1.5">
-              1. 輸入你的學生姓名（將顯示於結局成績單與班級動態）
+      <!-- Compact Setup Area -->
+      <div class="p-3.5 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+        <div class="md:col-span-7 space-y-3">
+          <div class="screentone-yellow p-3 rounded border-2 border-zinc-900">
+            <label for="input-player-name" class="block text-xs sm:text-sm font-black mb-1">
+              ✏️ 輸入主角姓名（顯示於漫畫對話與結局成績單）
             </label>
             <input
               id="input-player-name"
               type="text"
               maxlength="14"
               placeholder="例如：陳小明 / Alex"
-              class="w-full px-3.5 py-2.5 text-base font-bold bg-white border-2 border-zinc-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="w-full px-3 py-2 text-sm sm:text-base font-bold bg-white border-2 border-zinc-900 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
-            <p id="name-error" class="hidden text-xs font-bold text-red-600 mt-1">請先輸入你的名字再開始！</p>
+            <p id="name-error" class="hidden text-xs font-black text-red-600 mt-1">請先輸入你的名字再出發！</p>
           </div>
 
-          <div class="p-3.5 rounded-lg border-2 border-zinc-900 bg-zinc-50">
-            <span class="block text-sm font-black mb-2">2. 選擇漫畫角色造型</span>
-            <div class="grid grid-cols-2 gap-3">
-              <button type="button" data-gender="boy" class="gender-btn manga-btn bg-blue-100 rounded-lg p-2.5 font-black text-sm flex items-center justify-center gap-2 ring-2 ring-blue-600">
-                <span>🧑‍🎓</span> 男同學造型
-              </button>
-              <button type="button" data-gender="girl" class="gender-btn manga-btn bg-white rounded-lg p-2.5 font-black text-sm flex items-center justify-center gap-2">
-                <span>👩‍🎓</span> 女同學造型
-              </button>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap gap-3 pt-1">
-            <button id="btn-start-game" type="button" class="flex-1 min-w-[200px] manga-btn bg-yellow-400 hover:bg-yellow-300 text-zinc-900 font-black text-lg py-3.5 px-5 rounded-xl">
-              ⚡ 開始沒有校規的一天！
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-gender="boy" class="gender-btn manga-btn bg-blue-100 rounded p-1.5 font-black text-xs sm:text-sm flex items-center justify-center gap-2 ring-2 ring-blue-600">
+              <img src="images/char_boy_neat.png" alt="男主角" class="w-9 h-9 rounded-full object-cover object-top border-2 border-zinc-900 bg-white shrink-0" />
+              <span>男主角造型</span>
             </button>
-            <button id="btn-open-gallery-title" type="button" class="manga-btn bg-white hover:bg-zinc-100 text-zinc-900 font-black text-sm py-3.5 px-4 rounded-xl">
-              🏆 8大結局圖鑑 (<span class="gallery-count">0</span>/8)
+            <button type="button" data-gender="girl" class="gender-btn manga-btn bg-white rounded p-1.5 font-black text-xs sm:text-sm flex items-center justify-center gap-2">
+              <img src="images/char_girl_neat.png" alt="女主角" class="w-9 h-9 rounded-full object-cover object-top border-2 border-zinc-900 bg-white shrink-0" />
+              <span>女主角造型</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button id="btn-start-game" type="button" class="flex-1 min-w-[180px] manga-btn bg-yellow-400 hover:bg-yellow-300 text-zinc-900 font-black text-base sm:text-lg py-3 px-4 rounded">
+              ⚡ 翻開漫畫・開始上學！
+            </button>
+            <button id="btn-open-gallery-title" type="button" class="manga-btn bg-white hover:bg-zinc-100 text-zinc-900 font-black text-xs sm:text-sm py-3 px-3.5 rounded">
+              🏆 8大結局 (<span class="gallery-count">0</span>/8)
             </button>
           </div>
         </div>
 
-        <div class="md:col-span-5 manga-panel-sm p-4 bg-blue-50/70 space-y-2.5 text-xs sm:text-sm">
-          <div class="font-black text-base flex items-center gap-1.5 text-blue-900">
-            <span>📖</span> 遊戲玩法簡介（約 5 分鐘）
-          </div>
-          <ul class="space-y-1.5 font-medium text-zinc-800 list-disc pl-4">
-            <li><strong>冬令上學日</strong>：08:05 上學、早會、9 節課堂（每節 35 分鐘）、兩個小息及午膳，至 15:55 放學。</li>
-            <li><strong>自由抉擇</strong>：賴床、校服穿搭、校內 6 大地點自由移動，合規或違規全由你決定。</li>
-            <li><strong>全班 35 人互動</strong>：34 位不同性格的同學 NPC 實時行動，並受<strong>校園秩序度</strong>影響，失序時會反噬所有人！</li>
-            <li><strong>8 大未來結局</strong>：按品行、勤學、健康、名聲與秩序度，預測你的升學與人生前途，並可生成漫畫圖卡分享。</li>
+        <!-- Collapsible Intro on Mobile / Always Open on Desktop -->
+        <div class="md:col-span-5 manga-frame-sm screentone-blue p-3 text-xs">
+          <button id="btn-toggle-intro" type="button" class="w-full flex items-center justify-between font-black text-sm text-blue-950 md:cursor-default">
+            <span>📖 漫畫玩法說明（約 5 分鐘）</span>
+            <span id="intro-chevron" class="md:hidden text-xs bg-white px-1.5 py-0.5 border border-zinc-900 rounded">展開 ▾</span>
+          </button>
+          <ul id="intro-body" class="hidden md:block mt-2 space-y-1.5 font-bold text-zinc-800 list-disc pl-4 leading-snug">
+            <li><strong>實景漫畫畫面</strong>：畫面上半部即時呈現 6 大校園場景與 35 人動態，校園失序時現場會即時混亂！</li>
+            <li><strong>冬令一日 9 節課</strong>：08:05 上學、早會、兩個小息及午膳至 15:55 放學。</li>
+            <li><strong>單手零捲動操作</strong>：次要數值與班級動態隨時收合展開，手機遊玩最流暢。</li>
+            <li><strong>8 大未來結局</strong>：完成一日後解鎖日漫彩繪結局並可下載 PNG 圖卡分享。</li>
           </ul>
         </div>
       </div>
@@ -250,398 +284,434 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- SCREEN 2: MORNING PREP (WAKE UP & UNIFORM)                -->
+  <!-- SCREEN 2: MORNING PREP (COMPACT MANGA STRIP LAYOUT)       -->
   <!-- ========================================================= -->
-  <section id="screen-morning" class="hidden flex-1 p-3 sm:p-5 max-w-5xl w-full mx-auto">
-    <div class="manga-panel bg-white overflow-hidden anim-slide-up">
-      <div class="halftone-yellow px-4 py-3 border-b-[3px] border-zinc-900 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="inline-block px-2 py-0.5 bg-zinc-900 text-yellow-300 text-xs font-black rounded mr-1">序幕</span>
-          <span class="text-lg sm:text-xl font-black">07:30 AM — 起床與冬季校服整裝</span>
+  <section id="screen-morning" class="hidden game-viewport flex flex-col max-w-5xl w-full mx-auto p-2 sm:p-4 gap-2">
+    <!-- Top Manga Episode Strip -->
+    <div class="manga-frame-sm screentone-yellow px-3 py-2 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="manga-tag bg-zinc-900 text-yellow-300 px-2 py-0.5 text-[11px] shrink-0"><span>序幕</span></div>
+        <span class="font-black text-sm sm:text-base truncate">07:30 起床與冬季校服整裝</span>
+      </div>
+      <span class="text-[11px] font-black bg-white px-2 py-0.5 border-2 border-zinc-900 rounded shrink-0">冬令 08:05 上學</span>
+    </div>
+
+    <!-- Heroic Enlarged Manga Preview + Tabbed Choices (Zero Scroll on Mobile!) -->
+    <div class="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 gap-2 overflow-hidden">
+      <!-- Top (Mobile ~44% height!) / Left (Desktop 5 cols): Enlarged Live Manga Mirror Panel -->
+      <div class="lg:col-span-5 h-[43dvh] sm:h-[46dvh] lg:h-full min-h-[225px] manga-frame screentone-blue p-2 sm:p-3 flex flex-col justify-between relative overflow-hidden shrink-0">
+        <!-- Top corner tags -->
+        <div class="flex items-center justify-between gap-1 z-10 shrink-0">
+          <div class="manga-tag bg-yellow-300 text-zinc-900 px-2 py-0.5 text-[11px] sm:text-xs">
+            <span id="morning-preview-name">主角造型</span>
+          </div>
+          <div id="morning-compliance-badge" class="text-[10px] sm:text-xs font-black px-2 py-0.5 rounded border-2 border-zinc-900 bg-emerald-300 truncate max-w-[65%]">
+            ✅ 完全符合校服守則
+          </div>
         </div>
-        <div class="text-xs sm:text-sm font-bold bg-white px-3 py-1 rounded-full border-2 border-zinc-900">
-          冬令上學時間：08:05 AM（逾 08:45 為嚴重遲到）
+
+        <!-- Enlarged Full-Body Manga Character Showcase -->
+        <div class="flex-1 min-h-0 relative flex items-end justify-center overflow-hidden my-1 bg-white/80 border-[2.5px] border-zinc-900 rounded shadow-[3px_3px_0_#18181b]">
+          <!-- Subtle manga focus burst backdrop -->
+          <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: repeating-conic-gradient(from 0deg, transparent 0deg 12deg, #2563eb 12deg 14deg);"></div>
+          <!-- Giant Character Container -->
+          <div id="morning-avatar-box" class="relative z-10 h-[96%] w-full flex items-end justify-center px-2 pt-1 transition-transform duration-200"></div>
+          <!-- Live Visual Accessory / Hair / Phone Manga Callouts -->
+          <div id="morning-fx-badges" class="absolute top-2 right-2 z-20 flex flex-col items-end gap-1.5 pointer-events-none"></div>
+          <div id="morning-outfit-label" class="absolute bottom-2 left-2 z-20 px-2 py-0.5 bg-zinc-900 text-yellow-300 font-black text-[10px] sm:text-xs rounded border border-white">
+            整齊冬季校服・深藍校冷
+          </div>
+        </div>
+
+        <div class="hidden lg:block p-2 rounded border-2 border-zinc-900 bg-white text-[11px] leading-snug shrink-0">
+          <span class="font-black text-amber-900">📋 冬季校服守則：</span>白長袖恤衫束褲露皮帶、打校呔、穿指定校冷／羽絨校褸／風褸，禁染髮飾物，入校前鎖手機入櫃。
         </div>
       </div>
 
-      <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Live Manga Avatar Preview -->
-        <div class="lg:col-span-4 flex flex-col items-center">
-          <div class="w-full manga-panel-sm halftone-blue p-4 flex flex-col items-center">
-            <div class="text-xs font-black px-2.5 py-0.5 bg-white border-2 border-zinc-900 rounded-full mb-2">
-              即時漫畫儀容預覽
-            </div>
-            <div id="morning-avatar-box" class="w-44 h-52 sm:w-48 sm:h-56 flex items-center justify-center"></div>
-            <div id="morning-preview-name" class="mt-2 font-black text-base text-zinc-900"></div>
-            <div id="morning-compliance-badge" class="mt-1.5 text-xs font-black px-3 py-1 rounded-full border-2 border-zinc-900 bg-emerald-300">
-              ✅ 儀容完全符合冬季校服守則
-            </div>
-          </div>
-
-          <div class="w-full mt-3 p-3 rounded-lg border-2 border-zinc-900 bg-amber-50 text-xs leading-relaxed">
-            <div class="font-black text-amber-900 mb-1">📋 學校《冬季校服守則》參考：</div>
-            白長袖襯衣連校徽須納入褲檔露皮帶、打校呔、穿灰西褲與指定外套（羽絨校褸／深藍校冷／風褸），禁染髮及飾物，入校前關機鎖於手機櫃。
-          </div>
+      <!-- Bottom / Right: Tabbed Choice Panel -->
+      <div class="flex-1 lg:col-span-7 manga-frame bg-white flex flex-col min-h-0 overflow-hidden">
+        <!-- Prep Category Tabs -->
+        <div class="grid grid-cols-3 border-b-[2.5px] border-zinc-900 bg-zinc-100 shrink-0">
+          <button type="button" data-preptab="time" class="prep-tab py-2 text-xs sm:text-sm font-black bg-yellow-300 border-r-2 border-zinc-900">
+            ⏰ 1.起床時間
+          </button>
+          <button type="button" data-preptab="uniform" class="prep-tab py-2 text-xs sm:text-sm font-black bg-white border-r-2 border-zinc-900">
+            👔 2.校服外套
+          </button>
+          <button type="button" data-preptab="extras" class="prep-tab py-2 text-xs sm:text-sm font-black bg-white">
+            💇 3.髮型手機
+          </button>
         </div>
 
-        <!-- Morning Choices -->
-        <div class="lg:col-span-8 space-y-4">
-          <!-- 1. Wake up -->
-          <div class="manga-panel-sm p-3.5">
-            <h3 class="font-black text-sm sm:text-base mb-2 flex items-center gap-1.5">
-              <span>⏰</span> 一、鬧鐘響了！你要幾點起床出門？
-            </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="opt-wakeup">
-              <button type="button" data-group="wakeup" data-val="ontime" class="prep-opt manga-btn bg-emerald-100 rounded-lg p-2.5 text-left ring-2 ring-zinc-900">
+        <!-- Tab Panels -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-3 space-y-3">
+          <!-- Tab 1: Wakeup -->
+          <div id="preppanel-time" class="prep-panel space-y-2">
+            <div class="text-xs font-black text-zinc-600">鬧鐘響了！決定你幾點出門返學校：</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" data-group="wakeup" data-val="ontime" class="prep-opt manga-btn bg-emerald-100 rounded p-2.5 text-left ring-2 ring-zinc-900">
                 <div class="font-black text-sm">07:35 準時出門</div>
-                <div class="text-xs text-zinc-700 mt-0.5">08:00 到校，精神飽滿，合乎守則。</div>
+                <div class="text-xs text-zinc-700 mt-0.5">08:05 前到校，合乎守則。</div>
               </button>
-              <button type="button" data-group="wakeup" data-val="late" class="prep-opt manga-btn bg-white rounded-lg p-2.5 text-left">
+              <button type="button" data-group="wakeup" data-val="late" class="prep-opt manga-btn bg-white rounded p-2.5 text-left">
                 <div class="font-black text-sm">賴床至 08:00</div>
-                <div class="text-xs text-zinc-700 mt-0.5">健康+4，但遲到至 08:25（原校規須留堂）。</div>
+                <div class="text-xs text-zinc-700 mt-0.5">健康+4，但 08:25 遲到（原校規須留堂）。</div>
               </button>
-              <button type="button" data-group="wakeup" data-val="verylate" class="prep-opt manga-btn bg-white rounded-lg p-2.5 text-left">
+              <button type="button" data-group="wakeup" data-val="verylate" class="prep-opt manga-btn bg-white rounded p-2.5 text-left">
                 <div class="font-black text-sm">瘋狂賴床至 08:30</div>
-                <div class="text-xs text-zinc-700 mt-0.5">健康+6，但逾 08:45 嚴重遲到，錯過早會！</div>
+                <div class="text-xs text-zinc-700 mt-0.5">逾 08:45 嚴重遲到，錯過早會！</div>
               </button>
             </div>
           </div>
 
-          <!-- 2. Uniform -->
-          <div class="manga-panel-sm p-3.5">
-            <h3 class="font-black text-sm sm:text-base mb-2 flex items-center gap-1.5">
-              <span>👔</span> 二、冬季校服穿法
-            </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button type="button" data-group="uniform" data-val="neat" class="prep-opt manga-btn bg-emerald-100 rounded-lg p-2.5 text-left ring-2 ring-zinc-900">
-                <div class="font-black text-sm">整齊冬季校服</div>
-                <div class="text-xs text-zinc-700 mt-0.5">白恤衫束褲露皮帶＋校呔＋校徽。</div>
-              </button>
-              <button type="button" data-group="uniform" data-val="messy" class="prep-opt manga-btn bg-white rounded-lg p-2.5 text-left">
-                <div class="font-black text-sm">不束衫・鬆領呔</div>
-                <div class="text-xs text-zinc-700 mt-0.5">恤衫放出褲外，隨性懶散。</div>
-              </button>
-              <button type="button" data-group="uniform" data-val="casual" class="prep-opt manga-btn bg-white rounded-lg p-2.5 text-left">
-                <div class="font-black text-sm">便服衛衣＋波鞋</div>
-                <div class="text-xs text-zinc-700 mt-0.5">無視校服規定，全場注目！</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- 3. Coat & Hair & Phone -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="manga-panel-sm p-3">
-              <h3 class="font-black text-xs sm:text-sm mb-2">🧥 三、外套選擇</h3>
-              <div class="space-y-2">
-                <button type="button" data-group="coat" data-val="school" class="prep-opt w-full manga-btn bg-emerald-100 rounded-lg p-2 text-left text-xs font-bold ring-2 ring-zinc-900">
-                  指定深藍校冷／羽絨校褸（合規）
+          <!-- Tab 2: Uniform & Coat -->
+          <div id="preppanel-uniform" class="prep-panel hidden space-y-2.5">
+            <div>
+              <div class="text-xs font-black text-zinc-600 mb-1.5">冬季校服穿法：</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" data-group="uniform" data-val="neat" class="prep-opt manga-btn bg-emerald-100 rounded p-2 text-left ring-2 ring-zinc-900">
+                  <div class="font-black text-xs sm:text-sm">整齊冬季校服</div>
+                  <div class="text-[11px] text-zinc-700">束褲露皮帶＋校呔＋校徽</div>
                 </button>
-                <button type="button" data-group="coat" data-val="windbreaker" class="prep-opt w-full manga-btn bg-white rounded-lg p-2 text-left text-xs font-bold">
+                <button type="button" data-group="uniform" data-val="messy" class="prep-opt manga-btn bg-white rounded p-2 text-left">
+                  <div class="font-black text-xs sm:text-sm">不束衫・鬆領呔</div>
+                  <div class="text-[11px] text-zinc-700">恤衫放出褲外，懶散造型</div>
+                </button>
+                <button type="button" data-group="uniform" data-val="casual" class="prep-opt manga-btn bg-white rounded p-2 text-left">
+                  <div class="font-black text-xs sm:text-sm">便服衛衣＋波鞋</div>
+                  <div class="text-[11px] text-zinc-700">無視校服規定，全場注目</div>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-black text-zinc-600 mb-1.5">外套款式：</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" data-group="coat" data-val="school" class="prep-opt manga-btn bg-emerald-100 rounded p-2 text-left text-xs font-black ring-2 ring-zinc-900">
+                  指定深藍校冷／校褸（合規）
+                </button>
+                <button type="button" data-group="coat" data-val="windbreaker" class="prep-opt manga-btn bg-white rounded p-2 text-left text-xs font-black">
                   紅白黑校隊風褸（合規）
                 </button>
-                <button type="button" data-group="coat" data-val="trendy" class="prep-opt w-full manga-btn bg-white rounded-lg p-2 text-left text-xs font-bold">
+                <button type="button" data-group="coat" data-val="trendy" class="prep-opt manga-btn bg-white rounded p-2 text-left text-xs font-black">
                   潮牌皮褸外套（違規）
                 </button>
               </div>
             </div>
+          </div>
 
-            <div class="manga-panel-sm p-3">
-              <h3 class="font-black text-xs sm:text-sm mb-2">💇 四、髮型與飾物</h3>
-              <div class="space-y-2">
-                <button type="button" data-group="hair" data-val="neat" class="prep-opt w-full manga-btn bg-emerald-100 rounded-lg p-2 text-left text-xs font-bold ring-2 ring-zinc-900">
+          <!-- Tab 3: Hair & Phone -->
+          <div id="preppanel-extras" class="prep-panel hidden space-y-2.5">
+            <div>
+              <div class="text-xs font-black text-zinc-600 mb-1.5">髮型與飾物：</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-group="hair" data-val="neat" class="prep-opt manga-btn bg-emerald-100 rounded p-2.5 text-left text-xs font-black ring-2 ring-zinc-900">
                   整齊黑髮、無飾物（合規）
                 </button>
-                <button type="button" data-group="hair" data-val="dyed" class="prep-opt w-full manga-btn bg-white rounded-lg p-2 text-left text-xs font-bold">
+                <button type="button" data-group="hair" data-val="dyed" class="prep-opt manga-btn bg-white rounded p-2.5 text-left text-xs font-black">
                   染金髮＋戴耳環頸鍊（違規）
                 </button>
               </div>
             </div>
-
-            <div class="manga-panel-sm p-3">
-              <h3 class="font-black text-xs sm:text-sm mb-2">📱 五、手提電話</h3>
-              <div class="space-y-2">
-                <button type="button" data-group="phone" data-val="locker" class="prep-opt w-full manga-btn bg-emerald-100 rounded-lg p-2 text-left text-xs font-bold ring-2 ring-zinc-900">
-                  回校關機鎖入手機櫃（合規）
+            <div>
+              <div class="text-xs font-black text-zinc-600 mb-1.5">手提電話處理：</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-group="phone" data-val="locker" class="prep-opt manga-btn bg-emerald-100 rounded p-2.5 text-left text-xs font-black ring-2 ring-zinc-900">
+                  入校關機鎖手機櫃（合規）
                 </button>
-                <button type="button" data-group="phone" data-val="pocket" class="prep-opt w-full manga-btn bg-white rounded-lg p-2 text-left text-xs font-bold">
+                <button type="button" data-group="phone" data-val="pocket" class="prep-opt manga-btn bg-white rounded p-2.5 text-left text-xs font-black">
                   偷帶入校全程開機（違規）
                 </button>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="pt-1 flex justify-end">
-            <button id="btn-go-school" type="button" class="w-full sm:w-auto manga-btn bg-yellow-400 hover:bg-yellow-300 text-zinc-900 font-black text-base sm:text-lg px-8 py-3.5 rounded-xl">
-              🚪 出門返學校！
-            </button>
-          </div>
+        <!-- Bottom Action Bar -->
+        <div class="p-2.5 border-t-[2.5px] border-zinc-900 bg-amber-50 flex items-center justify-between gap-2 shrink-0">
+          <div class="text-[11px] font-bold text-zinc-700">可切換上方分頁微調儀容，或直接出門！</div>
+          <button id="btn-go-school" type="button" class="manga-btn bg-yellow-400 hover:bg-yellow-300 text-zinc-900 font-black text-sm sm:text-base px-5 py-2 rounded shrink-0">
+            🚪 出門返學校！
+          </button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================= -->
-  <!-- SCREEN 3: MAIN SCHOOL DAY SIMULATION                      -->
+  <!-- SCREEN 3: MAIN GAMEPLAY (ZERO-SCROLL VIEWPORT + TOP 50%   -->
+  <!-- LIVE MANGA CAMPUS SCENE + COLLAPSIBLE SECONDARY DRAWERS)  -->
   <!-- ========================================================= -->
-  <section id="screen-game" class="hidden flex-1 flex flex-col max-w-6xl w-full mx-auto p-2 sm:p-4 gap-3">
-    <!-- Sticky Top HUD -->
-    <header class="manga-panel bg-white p-2.5 sm:p-3 sticky top-1.5 z-20">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-zinc-200">
-        <!-- Clock & Period -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <div class="bg-zinc-900 text-yellow-300 font-mono font-black text-lg sm:text-2xl px-3 py-1 rounded-lg border-2 border-zinc-900 tracking-wider" id="hud-clock">
-            08:05
-          </div>
-          <div>
-            <div class="text-xs sm:text-sm font-black text-zinc-900 leading-tight" id="hud-period">返抵校門</div>
-            <div class="text-[11px] font-bold text-zinc-500" id="hud-period-sub">冬令時間・全日 9 節課</div>
-          </div>
-        </div>
+  <section id="screen-game" class="hidden game-viewport flex flex-col max-w-6xl w-full mx-auto p-1.5 sm:p-3 gap-1.5 sm:gap-2">
 
-        <!-- Controls -->
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <button id="btn-pause" type="button" class="manga-btn bg-zinc-100 px-2.5 py-1.5 rounded-lg text-xs font-black">
-            ⏸ 暫停
-          </button>
-          <button id="btn-speed" type="button" class="manga-btn bg-white px-2.5 py-1.5 rounded-lg text-xs font-black">
-            1x
-          </button>
-          <button id="btn-mute-game" type="button" class="manga-btn bg-white px-2.5 py-1.5 rounded-lg text-xs font-black">
-            <span class="mute-icon">🔊</span>
-          </button>
+    <!-- 1. ULTRA-COMPACT TOP MANGA HUD STRIP -->
+    <header class="manga-frame-sm bg-white px-2 py-1.5 flex items-center justify-between gap-1.5 shrink-0 z-20 relative">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <div id="hud-clock" class="bg-zinc-900 text-yellow-300 font-mono font-black text-sm sm:text-lg px-2 py-0.5 rounded border-2 border-zinc-900 tracking-wider shrink-0">
+          08:05
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1">
+            <span id="hud-period" class="text-xs sm:text-sm font-black text-zinc-900 truncate">返抵校門</span>
+            <span id="game-personality-tag" class="hidden sm:inline-block px-1.5 py-0.5 bg-yellow-300 border border-zinc-900 rounded text-[10px] font-black shrink-0">觀察中</span>
+          </div>
+          <div class="w-20 sm:w-32 h-1.5 bg-zinc-200 rounded-full overflow-hidden border border-zinc-900 mt-0.5">
+            <div id="hud-day-progress" class="h-full bg-yellow-400 transition-all duration-300" style="width: 2%;"></div>
+          </div>
         </div>
       </div>
 
-      <!-- Progress bar of day -->
-      <div class="w-full h-2 bg-zinc-200 rounded-full overflow-hidden my-2 border border-zinc-900">
-        <div id="hud-day-progress" class="h-full bg-yellow-400 transition-all duration-300" style="width: 2%;"></div>
+      <!-- Compact Controls + Collapsible Stats Toggle -->
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <button id="btn-toggle-stats" type="button" class="manga-btn bg-blue-100 px-2 py-1 rounded text-[11px] sm:text-xs font-black flex items-center gap-1">
+          <span>📊</span><span class="hidden xs:inline">數值</span><span id="stats-arrow">▾</span>
+        </button>
+        <button id="btn-pause" type="button" class="manga-btn bg-zinc-100 px-2 py-1 rounded text-[11px] sm:text-xs font-black">⏸</button>
+        <button id="btn-speed" type="button" class="manga-btn bg-white px-2 py-1 rounded text-[11px] sm:text-xs font-black">1x</button>
+        <button id="btn-mute-game" type="button" class="manga-btn bg-white px-2 py-1 rounded text-[11px] sm:text-xs font-black"><span class="mute-icon">🔊</span></button>
       </div>
 
-      <!-- 5 Key Meters -->
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-        <div class="bg-blue-50 border-2 border-zinc-900 rounded-lg px-2 py-1">
-          <div class="flex justify-between font-black"><span>📚 勤學</span><span id="val-diligence">75</span></div>
-          <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-1 border border-zinc-900">
-            <div id="bar-diligence" class="stat-bar-fill h-full bg-blue-500" style="width: 75%;"></div>
+      <!-- COLLAPSIBLE STATS DRAWER (Drops cleanly over top edge when expanded!) -->
+      <div id="stats-drawer" class="hidden absolute left-0 right-0 top-[calc(100%+4px)] manga-frame bg-white p-2.5 z-30 anim-pop">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <div id="game-avatar-mini" class="w-10 h-12 bg-blue-50 border-2 border-zinc-900 rounded overflow-hidden shrink-0"></div>
+            <div>
+              <div class="font-black text-xs sm:text-sm"><span id="game-player-name">學生</span>・詳細能力面板</div>
+              <div id="order-status-text" class="text-[11px] font-bold text-zinc-600">校園氣氛：秩序良好</div>
+            </div>
           </div>
+          <button id="btn-close-stats" type="button" class="manga-btn bg-zinc-100 px-2 py-0.5 rounded text-xs font-black">收起 ▲</button>
         </div>
-        <div class="bg-emerald-50 border-2 border-zinc-900 rounded-lg px-2 py-1">
-          <div class="flex justify-between font-black"><span>⚖️ 品行</span><span id="val-conduct">75</span></div>
-          <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-1 border border-zinc-900">
-            <div id="bar-conduct" class="stat-bar-fill h-full bg-emerald-500" style="width: 75%;"></div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs">
+          <div class="bg-blue-50 border-2 border-zinc-900 rounded px-2 py-1">
+            <div class="flex justify-between font-black"><span>📚 勤學</span><span id="val-diligence">75</span></div>
+            <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-1 border border-zinc-900"><div id="bar-diligence" class="stat-bar-fill h-full bg-blue-500" style="width:75%"></div></div>
           </div>
-        </div>
-        <div class="bg-rose-50 border-2 border-zinc-900 rounded-lg px-2 py-1">
-          <div class="flex justify-between font-black"><span>❤️ 健康</span><span id="val-health">80</span></div>
-          <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-1 border border-zinc-900">
-            <div id="bar-health" class="stat-bar-fill h-full bg-rose-500" style="width: 80%;"></div>
+          <div class="bg-emerald-50 border-2 border-zinc-900 rounded px-2 py-1">
+            <div class="flex justify-between font-black"><span>⚖️ 品行</span><span id="val-conduct">75</span></div>
+            <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-1 border border-zinc-900"><div id="bar-conduct" class="stat-bar-fill h-full bg-emerald-500" style="width:75%"></div></div>
           </div>
-        </div>
-        <div class="bg-amber-50 border-2 border-zinc-900 rounded-lg px-2 py-1">
-          <div class="flex justify-between font-black"><span>⭐ 名聲</span><span id="val-reputation">50</span></div>
-          <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-1 border border-zinc-900">
-            <div id="bar-reputation" class="stat-bar-fill h-full bg-amber-500" style="width: 50%;"></div>
+          <div class="bg-rose-50 border-2 border-zinc-900 rounded px-2 py-1">
+            <div class="flex justify-between font-black"><span>❤️ 健康</span><span id="val-health">80</span></div>
+            <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-1 border border-zinc-900"><div id="bar-health" class="stat-bar-fill h-full bg-rose-500" style="width:80%"></div></div>
           </div>
-        </div>
-        <div id="order-box" class="col-span-2 sm:col-span-1 bg-purple-50 border-2 border-zinc-900 rounded-lg px-2 py-1">
-          <div class="flex justify-between font-black"><span>🏫 校園秩序</span><span id="val-order">85%</span></div>
-          <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-1 border border-zinc-900">
-            <div id="bar-order" class="stat-bar-fill h-full bg-purple-600" style="width: 85%;"></div>
+          <div class="bg-amber-50 border-2 border-zinc-900 rounded px-2 py-1">
+            <div class="flex justify-between font-black"><span>⭐ 名聲</span><span id="val-reputation">50</span></div>
+            <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-1 border border-zinc-900"><div id="bar-reputation" class="stat-bar-fill h-full bg-amber-500" style="width:50%"></div></div>
+          </div>
+          <div id="order-box" class="col-span-2 sm:col-span-1 bg-purple-50 border-2 border-zinc-900 rounded px-2 py-1">
+            <div class="flex justify-between font-black"><span>🏫 秩序</span><span id="val-order">85%</span></div>
+            <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-1 border border-zinc-900"><div id="bar-order" class="stat-bar-fill h-full bg-purple-600" style="width:85%"></div></div>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- Main 2-Column Manga Spread -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1">
-      <!-- Left Column: Campus Map + Avatar + 35-Student Live Feed -->
-      <div class="lg:col-span-5 flex flex-col gap-3">
-        <!-- Player Status & Current Location Banner -->
-        <div class="manga-panel p-3 halftone-blue">
-          <div class="flex items-center gap-3">
-            <div id="game-avatar-mini" class="w-16 h-20 bg-white border-2 border-zinc-900 rounded-lg flex items-center justify-center shrink-0 overflow-hidden"></div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span id="game-player-name" class="font-black text-base truncate">學生</span>
-                <span id="game-personality-tag" class="px-2 py-0.5 bg-yellow-300 border-2 border-zinc-900 rounded-full text-[11px] font-black">觀察中</span>
-              </div>
-              <div class="text-xs font-bold text-zinc-700 mt-1">
-                目前位置：<span id="current-loc-name" class="text-blue-700 font-black">課室</span>
-              </div>
-              <div class="text-[11px] font-bold text-zinc-600 mt-0.5" id="order-status-text">
-                校園氣氛：暫時平靜，同學們正在試探沒有校規的界線…
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- 2. TOP ~48% VIEWPORT: LIVE JAPANESE FULL-COLOR MANGA CAMPUS SCENE -->
+    <div id="campus-stage-wrap" class="manga-frame bg-zinc-900 overflow-hidden relative shrink-0 h-[44dvh] sm:h-[47dvh] min-h-[210px]">
+      <!-- Interactive Live Manga Canvas (Draws real manga location art + animated chibi students + speech bubbles + chaos FX) -->
+      <canvas id="campus-stage-canvas" class="w-full h-full block cursor-pointer"></canvas>
 
-        <!-- 6-Zone Interactive Campus Map -->
-        <div class="manga-panel p-3 bg-white">
-          <div class="flex items-center justify-between mb-2">
-            <h2 class="font-black text-sm flex items-center gap-1">🗺️ 校園自由移動（點選地點切換）</h2>
-            <span class="text-[11px] font-bold text-zinc-500">全班 35 人分佈</span>
-          </div>
-          <div id="campus-map-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2"></div>
+      <!-- Top-Left Comic Scene Tag -->
+      <div class="absolute top-2 left-2 flex items-center gap-1.5 pointer-events-none">
+        <div class="manga-tag bg-yellow-300 text-zinc-900 px-2.5 py-0.5 text-xs sm:text-sm">
+          <span id="stage-loc-label">🏫 課室</span>
         </div>
-
-        <!-- 35-Student Live Class Feed -->
-        <div class="manga-panel p-3 bg-white flex-1 flex flex-col min-h-[180px] max-h-[260px]">
-          <div class="flex items-center justify-between mb-1.5">
-            <h2 class="font-black text-sm flex items-center gap-1">💬 全班 35 人實時動態牆</h2>
-            <span id="npc-active-count" class="text-[11px] font-black px-2 py-0.5 bg-emerald-100 border border-zinc-900 rounded-full">35 人在線</span>
-          </div>
-          <div id="class-feed" class="flex-1 overflow-y-auto custom-scroll space-y-1.5 pr-1 text-xs"></div>
+        <div id="stage-chaos-badge" class="manga-tag bg-emerald-300 text-zinc-900 px-2 py-0.5 text-[11px] sm:text-xs">
+          <span>秩序 85%・平靜</span>
         </div>
       </div>
 
-      <!-- Right Column: Interactive Manga Action Stage -->
-      <div class="lg:col-span-7 flex flex-col gap-3">
-        <!-- Scene Stage & Actions -->
-        <div id="action-panel" class="manga-panel p-4 bg-white flex-1 flex flex-col">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-zinc-900">
-            <div>
-              <span id="loc-badge" class="inline-block px-2.5 py-0.5 bg-zinc-900 text-yellow-300 text-xs font-black rounded mr-1.5">課室</span>
-              <span id="loc-title" class="text-base sm:text-lg font-black">課室自由行動</span>
-            </div>
-            <div class="text-xs font-bold text-zinc-600" id="action-cooldown-label">
-              選擇你的行動（可隨時執行）
-            </div>
-          </div>
+      <!-- Top-Right Hint: Tap characters -->
+      <div class="absolute top-2 right-2 pointer-events-none hidden sm:block">
+        <span class="px-2 py-0.5 bg-black/70 text-white text-[11px] font-bold rounded border border-white/40">
+          👆 點擊畫面中的同學即可互動
+        </span>
+      </div>
 
-          <!-- Speech Bubble Scene Description -->
-          <div class="speech-bubble p-3.5 my-3 bg-amber-50/70">
-            <div class="flex items-start gap-2.5">
-              <div id="scene-emoji" class="text-3xl shrink-0">🏫</div>
-              <div>
-                <div id="scene-headline" class="font-black text-sm sm:text-base text-zinc-900">
-                  沒有校規的一天正式展開！
-                </div>
-                <p id="scene-desc" class="text-xs sm:text-sm text-zinc-700 mt-1 leading-relaxed">
-                  你可以自由留在這裡採取合規或違規行動，亦可點選左側地圖前往其他地點，與 34 位同學互動！
-                </p>
-              </div>
-            </div>
-          </div>
+      <!-- Bottom Overlay Ribbon: Mini Stats + Live 1-Line Ticker -->
+      <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/65 to-transparent px-2.5 pt-4 pb-1.5 flex flex-wrap items-center justify-between gap-1.5 text-white">
+        <div id="stage-live-ticker" class="text-[11px] sm:text-xs font-bold text-yellow-200 truncate max-w-full sm:max-w-[58%]">
+          📢 沒有校規的一天展開！點選畫面同學或下方按鈕行動。
+        </div>
+        <div class="flex items-center gap-1.5 text-[11px] font-black shrink-0">
+          <span class="bg-blue-600/90 px-1.5 py-0.5 rounded border border-zinc-900">📚<span id="mini-diligence">75</span></span>
+          <span class="bg-emerald-600/90 px-1.5 py-0.5 rounded border border-zinc-900">⚖️<span id="mini-conduct">75</span></span>
+          <span class="bg-rose-600/90 px-1.5 py-0.5 rounded border border-zinc-900">❤️<span id="mini-health">80</span></span>
+          <span class="bg-amber-500/90 text-zinc-900 px-1.5 py-0.5 rounded border border-zinc-900">⭐<span id="mini-reputation">50</span></span>
+        </div>
+      </div>
+    </div>
 
-          <!-- Action Buttons Grid -->
-          <div id="action-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-1"></div>
+    <!-- 3. BOTTOM ~46% VIEWPORT: COMPACT TABBED MANGA CONTROL DECK (NO VERTICAL PAGE SCROLL) -->
+    <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-2 overflow-hidden">
+      <!-- Primary Control Deck (Mobile: Tabs for Actions / Map / Feed; Desktop: Actions on Left, Map+Feed on Right) -->
+      <div class="lg:col-span-7 manga-frame bg-white flex flex-col min-h-0 overflow-hidden">
+        <!-- Mobile Tab Switcher (Hidden on lg where both panels are visible side-by-side) -->
+        <div class="grid grid-cols-3 border-b-[2.5px] border-zinc-900 bg-zinc-100 shrink-0 lg:hidden">
+          <button type="button" data-mtab="actions" class="m-tab py-1.5 text-xs font-black bg-yellow-300 border-r-2 border-zinc-900">
+            ⚡ 現場行動
+          </button>
+          <button type="button" data-mtab="map" class="m-tab py-1.5 text-xs font-black bg-white border-r-2 border-zinc-900">
+            🗺️ 移動校園
+          </button>
+          <button type="button" data-mtab="feed" class="m-tab py-1.5 text-xs font-black bg-white">
+            💬 35人動態
+          </button>
+        </div>
 
-          <!-- Quick NPC Interaction Bar -->
-          <div class="mt-4 pt-3 border-t-2 border-dashed border-zinc-300">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-black text-zinc-800">🤝 與同場同學即時互動（點選一位同學）</span>
-              <span class="text-[11px] font-bold text-zinc-500">鍵盤 1-4 可快選行動</span>
-            </div>
-            <div id="nearby-npcs" class="flex flex-wrap gap-1.5"></div>
+        <!-- Desktop Header for Left Panel -->
+        <div class="hidden lg:flex items-center justify-between px-3 py-1.5 border-b-[2.5px] border-zinc-900 screentone-yellow shrink-0">
+          <div class="font-black text-sm flex items-center gap-1.5">
+            <span>⚡</span> <span id="loc-title">課室 — 自由行動</span>
           </div>
+          <span id="action-cooldown-label" class="text-[11px] font-black text-zinc-800">可隨時行動（快捷鍵 1–4）</span>
+        </div>
 
-          <!-- Recent Personal Action Log -->
-          <div class="mt-auto pt-3">
-            <div class="bg-zinc-900 text-white rounded-lg p-2.5 text-xs">
-              <div class="font-black text-yellow-300 mb-1 flex justify-between">
-                <span>📝 你的即時行為紀錄</span>
-                <span id="rule-record-summary">合規 0 ｜ 違規 0</span>
-              </div>
-              <div id="player-log" class="space-y-1 max-h-24 overflow-y-auto custom-scroll text-zinc-200">
-                <div>・你踏入了沒有校規的校園…</div>
-              </div>
-            </div>
+        <!-- TAB PANEL 1: ACTIONS + NEARBY NPCS -->
+        <div id="mpanel-actions" class="m-panel flex-1 min-h-0 flex flex-col p-2 sm:p-2.5 gap-2 overflow-y-auto custom-scroll">
+          <!-- 2x2 Manga Action Buttons -->
+          <div id="action-buttons" class="grid grid-cols-2 gap-1.5 sm:gap-2"></div>
+
+          <!-- Compact Nearby NPCs Bar -->
+          <div class="mt-auto pt-1.5 border-t-2 border-dashed border-zinc-300 flex items-center gap-1.5 overflow-x-auto custom-scroll pb-0.5 shrink-0">
+            <span class="text-[11px] font-black text-zinc-700 shrink-0">🤝 互動：</span>
+            <div id="nearby-npcs" class="flex items-center gap-1.5"></div>
           </div>
+        </div>
+
+        <!-- MOBILE-ONLY PANEL 2: CAMPUS MAP (Moved here on mobile so zero scrolling!) -->
+        <div id="mpanel-map" class="m-panel hidden lg:hidden flex-1 min-h-0 p-2.5 overflow-y-auto custom-scroll">
+          <div class="text-xs font-black text-zinc-600 mb-2">點選校園地點立即移動（上方漫畫畫面即時切換）：</div>
+          <div id="campus-map-mobile" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- MOBILE-ONLY PANEL 3: 35-STUDENT FEED & LOG -->
+        <div id="mpanel-feed" class="m-panel hidden lg:hidden flex-1 min-h-0 flex flex-col p-2.5 gap-2 overflow-hidden">
+          <div class="flex items-center justify-between shrink-0">
+            <span class="text-xs font-black">💬 全班 35 人實時動態</span>
+            <span id="rule-record-summary-mobile" class="text-[11px] font-black px-2 py-0.5 bg-yellow-200 border border-zinc-900 rounded">合規 0 ｜ 違規 0</span>
+          </div>
+          <div id="class-feed-mobile" class="flex-1 overflow-y-auto custom-scroll space-y-1.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- DESKTOP RIGHT PANEL: CAMPUS MAP + COLLAPSIBLE/TABBED FEED & LOG -->
+      <div class="hidden lg:flex lg:col-span-5 manga-frame bg-white flex-col min-h-0 overflow-hidden">
+        <div class="grid grid-cols-2 border-b-[2.5px] border-zinc-900 bg-zinc-100 shrink-0">
+          <button type="button" data-dtab="map" class="d-tab py-1.5 text-xs font-black bg-yellow-300 border-r-2 border-zinc-900">
+            🗺️ 校園地圖（6區）
+          </button>
+          <button type="button" data-dtab="feed" class="d-tab py-1.5 text-xs font-black bg-white">
+            💬 35人動態 & 紀錄
+          </button>
+        </div>
+
+        <div id="dpanel-map" class="d-panel flex-1 min-h-0 p-2.5 flex flex-col gap-2 overflow-y-auto custom-scroll">
+          <div id="campus-map-desktop" class="grid grid-cols-2 gap-2"></div>
+          <div class="mt-auto bg-zinc-900 text-white rounded p-2 text-xs">
+            <div class="font-black text-yellow-300 flex justify-between mb-0.5">
+              <span>📝 最新行為紀錄</span>
+              <span id="rule-record-summary">合規 0 ｜ 違規 0</span>
+            </div>
+            <div id="player-log" class="space-y-0.5 max-h-16 overflow-y-auto custom-scroll text-zinc-200 text-[11px]"></div>
+          </div>
+        </div>
+
+        <div id="dpanel-feed" class="d-panel hidden flex-1 min-h-0 p-2.5 flex flex-col overflow-hidden">
+          <div id="class-feed-desktop" class="flex-1 overflow-y-auto custom-scroll space-y-1.5 text-xs"></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================= -->
-  <!-- SCREEN 4: ENDING & RULE ARCHIVE & SOCIAL SHARE            -->
+  <!-- SCREEN 4: MANGA ENDING & RULE ARCHIVE & SOCIAL SHARE      -->
   <!-- ========================================================= -->
-  <section id="screen-ending" class="hidden flex-1 p-3 sm:p-6 max-w-4xl w-full mx-auto">
-    <div class="manga-panel bg-white overflow-hidden anim-slide-up">
-      <!-- Ending Banner Image -->
-      <div class="relative w-full aspect-[16/9] max-h-[400px] overflow-hidden border-b-[3px] border-zinc-900 bg-zinc-900">
+  <section id="screen-ending" class="hidden flex-1 p-2.5 sm:p-5 max-w-4xl w-full mx-auto">
+    <div class="manga-frame bg-white overflow-hidden anim-pop">
+      <!-- Ending Manga Illustration -->
+      <div class="relative w-full aspect-[16/9] max-h-[380px] overflow-hidden border-b-[3px] border-zinc-900 bg-zinc-900">
         <img id="ending-image" src="" alt="結局日漫插畫" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-        <div class="absolute top-3 left-3 flex gap-2">
-          <span id="ending-category-badge" class="px-3 py-1 font-black text-xs sm:text-sm border-2 border-zinc-900 shadow-[2px_2px_0_#18181b] rounded">
-            正向結局
-          </span>
-          <span id="ending-number-badge" class="px-3 py-1 bg-white text-zinc-900 font-black text-xs sm:text-sm border-2 border-zinc-900 shadow-[2px_2px_0_#18181b] rounded">
-            結局 1 / 8
-          </span>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+        <div class="absolute top-2.5 left-2.5 flex gap-1.5">
+          <div id="ending-category-badge" class="manga-tag px-2.5 py-0.5 text-xs"><span>正向結局</span></div>
+          <div id="ending-number-badge" class="manga-tag bg-white text-zinc-900 px-2.5 py-0.5 text-xs"><span>最終話・1/8</span></div>
         </div>
-        <div class="absolute bottom-3 left-4 right-4 text-white">
-          <div class="text-xs sm:text-sm font-bold text-yellow-300" id="ending-player-subtitle">陳小明的未來預測</div>
-          <h2 id="ending-title" class="text-2xl sm:text-4xl font-black manga-title-shadow text-white leading-tight mt-0.5">
+        <div class="absolute bottom-2.5 left-3.5 right-3.5 text-white">
+          <div class="text-xs font-black text-yellow-300" id="ending-player-subtitle">未來預測</div>
+          <h2 id="ending-title" class="text-2xl sm:text-4xl font-black manga-title-stroke text-white leading-tight mt-0.5">
             秩序守護者・社會領袖
           </h2>
         </div>
       </div>
 
-      <div class="p-4 sm:p-6 space-y-5">
-        <!-- Story & Reflection -->
-        <div class="speech-bubble p-4 halftone-yellow">
-          <p id="ending-story" class="text-sm sm:text-base font-bold text-zinc-900 leading-relaxed"></p>
-          <div class="mt-3 pt-3 border-t-2 border-zinc-900/20 flex items-start gap-2">
-            <span class="text-lg">💡</span>
-            <p id="ending-reflection" class="text-xs sm:text-sm font-black text-zinc-800"></p>
+      <div class="p-3.5 sm:p-5 space-y-4">
+        <div class="manga-speech p-3.5 screentone-yellow">
+          <p id="ending-story" class="text-xs sm:text-sm font-bold text-zinc-900 leading-relaxed"></p>
+          <div class="mt-2.5 pt-2.5 border-t-2 border-zinc-900/20 flex items-start gap-1.5">
+            <span>💡</span>
+            <p id="ending-reflection" class="text-xs sm:text-sm font-black text-zinc-900"></p>
           </div>
         </div>
 
-        <!-- Final Report Card Stats (Matching 校規.pdf A+ to D-) -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
-          <div class="manga-panel-sm p-2.5 bg-blue-50">
-            <div class="text-xs font-bold text-zinc-600">勤學等級</div>
-            <div id="end-grade-diligence" class="text-2xl font-black text-blue-700 mt-0.5">A</div>
-            <div id="end-num-diligence" class="text-[11px] font-bold text-zinc-500">90 分</div>
+        <!-- Report Card Stats -->
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 text-center">
+          <div class="manga-frame-sm p-2 bg-blue-50">
+            <div class="text-[11px] font-bold text-zinc-600">勤學</div>
+            <div id="end-grade-diligence" class="text-xl sm:text-2xl font-black text-blue-700">A</div>
+            <div id="end-num-diligence" class="text-[10px] font-bold text-zinc-500">90分</div>
           </div>
-          <div class="manga-panel-sm p-2.5 bg-emerald-50">
-            <div class="text-xs font-bold text-zinc-600">品行等級</div>
-            <div id="end-grade-conduct" class="text-2xl font-black text-emerald-700 mt-0.5">A</div>
-            <div id="end-num-conduct" class="text-[11px] font-bold text-zinc-500">92 分</div>
+          <div class="manga-frame-sm p-2 bg-emerald-50">
+            <div class="text-[11px] font-bold text-zinc-600">品行</div>
+            <div id="end-grade-conduct" class="text-xl sm:text-2xl font-black text-emerald-700">A</div>
+            <div id="end-num-conduct" class="text-[10px] font-bold text-zinc-500">92分</div>
           </div>
-          <div class="manga-panel-sm p-2.5 bg-rose-50">
-            <div class="text-xs font-bold text-zinc-600">身心健康</div>
-            <div id="end-num-health" class="text-2xl font-black text-rose-600 mt-0.5">85</div>
-            <div class="text-[11px] font-bold text-zinc-500">滿分 100</div>
+          <div class="manga-frame-sm p-2 bg-rose-50">
+            <div class="text-[11px] font-bold text-zinc-600">健康</div>
+            <div id="end-num-health" class="text-xl sm:text-2xl font-black text-rose-600">85</div>
+            <div class="text-[10px] font-bold text-zinc-500">/100</div>
           </div>
-          <div class="manga-panel-sm p-2.5 bg-amber-50">
-            <div class="text-xs font-bold text-zinc-600">校園名聲</div>
-            <div id="end-num-reputation" class="text-2xl font-black text-amber-600 mt-0.5">80</div>
-            <div id="end-personality-final" class="text-[11px] font-bold text-zinc-600">自律領袖</div>
+          <div class="manga-frame-sm p-2 bg-amber-50">
+            <div class="text-[11px] font-bold text-zinc-600">名聲</div>
+            <div id="end-num-reputation" class="text-xl sm:text-2xl font-black text-amber-600">80</div>
+            <div id="end-personality-final" class="text-[10px] font-bold text-zinc-600">自律領袖</div>
           </div>
-          <div class="col-span-2 sm:col-span-1 manga-panel-sm p-2.5 bg-purple-50">
-            <div class="text-xs font-bold text-zinc-600">終場校園秩序</div>
-            <div id="end-num-order" class="text-2xl font-black text-purple-700 mt-0.5">78%</div>
-            <div id="end-service-label" class="text-[11px] font-bold text-zinc-500">積極服務</div>
+          <div class="col-span-2 sm:col-span-1 manga-frame-sm p-2 bg-purple-50">
+            <div class="text-[11px] font-bold text-zinc-600">終場秩序</div>
+            <div id="end-num-order" class="text-xl sm:text-2xl font-black text-purple-700">78%</div>
+            <div id="end-service-label" class="text-[10px] font-bold text-zinc-500">積極服務</div>
           </div>
         </div>
 
-        <!-- Rule Archive Accordion -->
-        <div class="manga-panel-sm p-4 bg-zinc-50">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-black text-sm sm:text-base">📜 《學生守則》一日對照檔案</h3>
-            <span id="end-rule-counts" class="text-xs font-black px-2.5 py-0.5 bg-white border-2 border-zinc-900 rounded-full"></span>
-          </div>
-          <p id="end-hypothetical-penalty" class="text-xs sm:text-sm font-bold text-rose-700 bg-rose-50 border border-rose-300 rounded-lg p-2.5 mb-3"></p>
-          <div id="end-rule-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto custom-scroll text-xs"></div>
-        </div>
-
-        <!-- Social Share & Replay Actions -->
-        <div class="flex flex-wrap gap-2.5 pt-1">
-          <button id="btn-download-card" type="button" class="flex-1 min-w-[160px] manga-btn bg-yellow-400 hover:bg-yellow-300 font-black text-sm sm:text-base py-3 px-4 rounded-xl">
-            🖼️ 下載日漫結局圖卡 (PNG)
+        <!-- Collapsible Rule Archive (Clean on Mobile!) -->
+        <div class="manga-frame-sm bg-zinc-50 overflow-hidden">
+          <button id="btn-toggle-archive" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between font-black text-xs sm:text-sm bg-zinc-100 border-b border-zinc-300">
+            <span>📜 《學生守則》一日對照檔案（<span id="end-rule-counts"></span>）</span>
+            <span id="archive-chevron" class="px-2 py-0.5 bg-white border border-zinc-900 rounded text-[11px]">展開 ▾</span>
           </button>
-          <button id="btn-share-social" type="button" class="flex-1 min-w-[160px] manga-btn bg-blue-500 hover:bg-blue-400 text-white font-black text-sm sm:text-base py-3 px-4 rounded-xl">
+          <div id="archive-body" class="hidden p-3 space-y-2.5">
+            <p id="end-hypothetical-penalty" class="text-xs font-bold text-rose-800 bg-rose-50 border border-rose-300 rounded p-2"></p>
+            <div id="end-rule-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto custom-scroll text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Share & Replay Buttons -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+          <button id="btn-download-card" type="button" class="col-span-2 sm:flex-1 manga-btn bg-yellow-400 hover:bg-yellow-300 font-black text-sm py-2.5 px-3 rounded">
+            🖼️ 下載日漫結局圖卡
+          </button>
+          <button id="btn-share-social" type="button" class="manga-btn bg-blue-500 hover:bg-blue-400 text-white font-black text-xs sm:text-sm py-2.5 px-3 rounded">
             📤 分享至社交網站
           </button>
-          <button id="btn-copy-result" type="button" class="manga-btn bg-white hover:bg-zinc-100 font-black text-sm py-3 px-4 rounded-xl">
-            📋 複製文字戰績
+          <button id="btn-copy-result" type="button" class="manga-btn bg-white hover:bg-zinc-100 font-black text-xs sm:text-sm py-2.5 px-3 rounded">
+            📋 複製戰績
           </button>
-          <button id="btn-open-gallery-end" type="button" class="manga-btn bg-purple-100 hover:bg-purple-200 font-black text-sm py-3 px-4 rounded-xl">
-            🏆 結局圖鑑 (<span class="gallery-count">0</span>/8)
+          <button id="btn-open-gallery-end" type="button" class="manga-btn bg-purple-100 hover:bg-purple-200 font-black text-xs sm:text-sm py-2.5 px-3 rounded">
+            🏆 圖鑑 (<span class="gallery-count">0</span>/8)
           </button>
-          <button id="btn-replay" type="button" class="manga-btn bg-emerald-400 hover:bg-emerald-300 font-black text-sm py-3 px-5 rounded-xl">
-            🔄 重新挑戰
+          <button id="btn-replay" type="button" class="manga-btn bg-emerald-400 hover:bg-emerald-300 font-black text-xs sm:text-sm py-2.5 px-4 rounded">
+            🔄 再玩一次
           </button>
         </div>
       </div>
@@ -649,29 +719,29 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- MODAL: STORY / NPC / BACKLASH EVENT                       -->
+  <!-- MODAL: MANGA STORY / NPC / BACKLASH EVENT                 -->
   <!-- ========================================================= -->
-  <div id="event-modal" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
-    <div class="w-full max-w-lg manga-panel bg-white overflow-hidden anim-slide-up">
-      <div id="modal-header" class="px-4 py-3 border-b-[3px] border-zinc-900 halftone-yellow flex items-center justify-between">
+  <div id="event-modal" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-5">
+    <div class="w-full max-w-lg manga-frame bg-white overflow-hidden anim-pop">
+      <div id="modal-header" class="px-3.5 py-2.5 border-b-[3px] border-zinc-900 screentone-yellow flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span id="modal-tag" class="px-2 py-0.5 bg-zinc-900 text-yellow-300 text-xs font-black rounded">突發事件</span>
-          <span id="modal-time" class="font-mono font-black text-sm">08:15</span>
+          <div class="manga-tag bg-zinc-900 text-yellow-300 px-2 py-0.5 text-xs"><span id="modal-tag">突發劇情</span></div>
+          <span id="modal-time" class="font-mono font-black text-xs sm:text-sm">08:15</span>
         </div>
-        <span class="text-xs font-black text-zinc-700">⏸ 時鐘已自動暫停</span>
+        <span class="text-[11px] font-black bg-white px-2 py-0.5 border border-zinc-900 rounded">⏸ 時鐘暫停</span>
       </div>
-      <div class="p-4 sm:p-5 space-y-4">
-        <div class="flex items-start gap-3">
-          <div id="modal-icon" class="w-14 h-14 rounded-xl border-2 border-zinc-900 bg-zinc-100 flex items-center justify-center text-3xl shrink-0 shadow-[2px_2px_0_#18181b]">
+      <div class="p-3.5 sm:p-4 space-y-3">
+        <div class="flex items-start gap-2.5">
+          <div id="modal-icon" class="w-12 h-12 rounded border-2 border-zinc-900 bg-yellow-100 flex items-center justify-center text-2xl shrink-0 shadow-[2px_2px_0_#18181b]">
             📢
           </div>
           <div>
-            <h3 id="modal-title" class="font-black text-lg leading-snug">事件標題</h3>
-            <p id="modal-desc" class="text-sm text-zinc-700 mt-1.5 leading-relaxed"></p>
+            <h3 id="modal-title" class="font-black text-base sm:text-lg leading-snug">事件標題</h3>
+            <p id="modal-desc" class="text-xs sm:text-sm text-zinc-700 mt-1 leading-relaxed"></p>
           </div>
         </div>
-        <div id="modal-rule-hint" class="text-xs font-bold px-3 py-2 rounded-lg bg-zinc-100 border border-zinc-300 text-zinc-700"></div>
-        <div id="modal-choices" class="space-y-2.5"></div>
+        <div id="modal-rule-hint" class="text-[11px] sm:text-xs font-bold px-2.5 py-1.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700"></div>
+        <div id="modal-choices" class="space-y-2"></div>
       </div>
     </div>
   </div>
@@ -679,13 +749,13 @@
   <!-- ========================================================= -->
   <!-- MODAL: 8 ENDINGS GALLERY                                  -->
   <!-- ========================================================= -->
-  <div id="gallery-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3 sm:p-5">
-    <div class="w-full max-w-4xl max-h-[90vh] manga-panel bg-white flex flex-col overflow-hidden anim-slide-up">
-      <div class="px-4 py-3 border-b-[3px] border-zinc-900 halftone-blue flex items-center justify-between">
-        <h3 class="font-black text-base sm:text-lg">🏆 《沒有校規的世界》8 大未來結局圖鑑</h3>
-        <button id="btn-close-gallery" type="button" class="manga-btn bg-white px-3 py-1 rounded-lg font-black text-sm">✕ 關閉</button>
+  <div id="gallery-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-2.5 sm:p-5">
+    <div class="w-full max-w-4xl max-h-[88dvh] manga-frame bg-white flex flex-col overflow-hidden anim-pop">
+      <div class="px-3.5 py-2.5 border-b-[3px] border-zinc-900 screentone-blue flex items-center justify-between shrink-0">
+        <h3 class="font-black text-sm sm:text-base">🏆 《沒有校規的世界》8 大日漫結局圖鑑</h3>
+        <button id="btn-close-gallery" type="button" class="manga-btn bg-white px-2.5 py-1 rounded font-black text-xs">✕ 關閉</button>
       </div>
-      <div id="gallery-grid" class="p-4 overflow-y-auto custom-scroll grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      <div id="gallery-grid" class="p-3 overflow-y-auto custom-scroll grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
     </div>
   </div>
 
@@ -695,7 +765,7 @@
   <script>
     (() => {
       // =========================================================
-      // 1. AUDIO SYNTHESIZER (WEB AUDIO API - ZERO EXTERNAL FILES)
+      // 1. WEB AUDIO SYNTHESIZER (ZERO EXTERNAL SOUND FILES)
       // =========================================================
       let audioCtx = null;
       let isMuted = false;
@@ -716,8 +786,7 @@
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
-
-        const tone = (freq, start, dur, wave = 'triangle', gainVal = 0.12) => {
+        const tone = (freq, start, dur, wave = 'triangle', gainVal = 0.11) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = wave;
@@ -731,46 +800,46 @@
           osc.stop(now + start + dur + 0.02);
         };
 
-        if (type === 'click') {
-          tone(520, 0, 0.07, 'triangle', 0.09);
-        } else if (type === 'good') {
-          tone(523.25, 0, 0.12, 'triangle', 0.11);
-          tone(659.25, 0.08, 0.14, 'triangle', 0.11);
-          tone(783.99, 0.16, 0.22, 'triangle', 0.12);
+        if (type === 'click') tone(520, 0, 0.07, 'triangle', 0.09);
+        else if (type === 'good') {
+          tone(523.25, 0, 0.11, 'triangle', 0.11);
+          tone(659.25, 0.08, 0.13, 'triangle', 0.11);
+          tone(783.99, 0.16, 0.2, 'triangle', 0.12);
         } else if (type === 'bad') {
-          tone(240, 0, 0.14, 'sawtooth', 0.08);
-          tone(185, 0.11, 0.22, 'sawtooth', 0.08);
+          tone(240, 0, 0.13, 'sawtooth', 0.08);
+          tone(185, 0.1, 0.2, 'sawtooth', 0.08);
         } else if (type === 'bell') {
-          tone(659.25, 0, 0.35, 'sine', 0.11);
-          tone(523.25, 0.32, 0.35, 'sine', 0.11);
-          tone(587.33, 0.64, 0.35, 'sine', 0.11);
-          tone(392.00, 0.96, 0.55, 'sine', 0.11);
+          tone(659.25, 0, 0.3, 'sine', 0.1);
+          tone(523.25, 0.28, 0.3, 'sine', 0.1);
+          tone(587.33, 0.56, 0.3, 'sine', 0.1);
+          tone(392.00, 0.84, 0.45, 'sine', 0.1);
         } else if (type === 'chaos') {
-          tone(150, 0, 0.25, 'sawtooth', 0.1);
-          tone(110, 0.18, 0.35, 'square', 0.08);
+          tone(150, 0, 0.22, 'sawtooth', 0.1);
+          tone(108, 0.16, 0.32, 'square', 0.08);
         } else if (type === 'ending') {
-          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.11, 0.35, 'triangle', 0.11));
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.11, 0.32, 'triangle', 0.11));
         }
       }
 
       // =========================================================
-      // 2. STATIC DATA: TIMETABLE, LOCATIONS, 34 NPCS, 8 ENDINGS
+      // 2. STATIC DATA: TIMETABLE, 6 LOCATIONS WITH MANGA ART,
+      //    34 NPCS, SCHEDULED EVENTS, 8 ENDINGS
       // =========================================================
       const TIMETABLE = [
-        { start: 485, end: 490, name: '返抵校門', sub: '08:05–08:10 震撼廣播' },
-        { start: 490, end: 525, name: '早會時間', sub: '08:10–08:45 禮堂／操場集會' },
-        { start: 525, end: 560, name: '第 1 節課堂', sub: '08:45–09:20（35 分鐘）' },
-        { start: 560, end: 595, name: '第 2 節課堂', sub: '09:20–09:55（35 分鐘）' },
-        { start: 595, end: 610, name: '第一個小息', sub: '09:55–10:10 自由活動與互動' },
-        { start: 610, end: 645, name: '第 3 節課堂', sub: '10:10–10:45（35 分鐘）' },
-        { start: 645, end: 680, name: '第 4 節課堂', sub: '10:45–11:20（35 分鐘）' },
-        { start: 680, end: 695, name: '第二個小息', sub: '11:20–11:35 自由活動與互動' },
-        { start: 695, end: 730, name: '第 5 節課堂', sub: '11:35–12:10（35 分鐘）' },
-        { start: 730, end: 765, name: '第 6 節課堂', sub: '12:10–12:45（35 分鐘）' },
-        { start: 765, end: 840, name: '午膳時間', sub: '12:45–14:00 食物部與校園自由探索' },
-        { start: 840, end: 875, name: '第 7 節課堂', sub: '14:00–14:35（體育／實驗課）' },
-        { start: 875, end: 910, name: '第 8 節課堂', sub: '14:35–15:10（突擊測驗）' },
-        { start: 910, end: 955, name: '第 9 節課堂', sub: '15:10–15:55 放學前最後時段' }
+        { start: 485, end: 490, name: '返抵校門' },
+        { start: 490, end: 525, name: '早會時間' },
+        { start: 525, end: 560, name: '第 1 節課' },
+        { start: 560, end: 595, name: '第 2 節課' },
+        { start: 595, end: 610, name: '第一個小息' },
+        { start: 610, end: 645, name: '第 3 節課' },
+        { start: 645, end: 680, name: '第 4 節課' },
+        { start: 680, end: 695, name: '第二個小息' },
+        { start: 695, end: 730, name: '第 5 節課' },
+        { start: 730, end: 765, name: '第 6 節課' },
+        { start: 765, end: 840, name: '午膳時間' },
+        { start: 840, end: 875, name: '第 7 節課' },
+        { start: 875, end: 910, name: '第 8 節課' },
+        { start: 910, end: 955, name: '第 9 節課' }
       ];
 
       const LOCATIONS = [
@@ -778,293 +847,144 @@
           id: 'classroom',
           name: '課室',
           emoji: '🏫',
-          desc: '平時最講求安靜專心的地方。現在沒了校規，有人專心抄筆記，也有人開始打機、掟粉刷。',
+          image: 'images/loc_classroom.jpg',
           actions: [
-            {
-              id: 'study_focus',
-              label: '專心聽書・舉手發問',
-              tag: '合規',
-              type: 'good',
-              rule: '（己）上課守則：留心聽講、發問先舉手',
-              sfx: '閃亮！',
-              effects: { diligence: 7, conduct: 3, order: 2 },
-              log: '你在嘈雜的課室中堅持坐姿端正、舉手發問，贏得老師讚賞。'
-            },
-            {
-              id: 'share_notes',
-              label: '借筆記幫同學溫習',
-              tag: '合規・互動',
-              type: 'good',
-              rule: '（丁）禮貌守則：同學間要互愛互助',
-              sfx: '讚！',
-              effects: { diligence: 3, reputation: 7, conduct: 3, order: 2, service: 5 },
-              log: '你把筆記借給困惑的同學並一起溫習，大家對你的信任大增。'
-            },
-            {
-              id: 'play_phone_class',
-              label: '上堂偷玩手機打機',
-              tag: '違規',
-              type: 'bad',
-              rule: '（戊）未經許可不可在校內開啟或使用手提電話',
-              sfx: '開波！',
-              effects: { diligence: -8, conduct: -6, health: -2, order: -4 },
-              log: '你無視課堂直接開機打機，鄰座同學也跟風拿出手機。'
-            },
-            {
-              id: 'throw_chalk',
-              label: '塗污黑板・掟粉筆粉刷',
-              tag: '嚴重違規',
-              type: 'severe',
-              rule: '（戊）禁止弄污校內設施、塗寫黑板、投擲粉筆粉刷',
-              sfx: '砰！',
-              effects: { conduct: -11, reputation: -5, order: -8 },
-              log: '你在黑板亂畫並向空中掟粉刷，粉筆灰滿天飛，課室一片混亂！'
-            }
+            { id: 'study_focus', label: '專心聽書・舉手發問', tag: '合規', type: 'good', rule: '（己）留心聽講、發問先舉手', sfx: '閃亮！', effects: { diligence: 7, conduct: 3, order: 2 }, log: '你在課室堅持坐姿端正並舉手發問。' },
+            { id: 'share_notes', label: '借筆記幫同學溫習', tag: '合規・互動', type: 'good', rule: '（丁）同學間要互愛互助', sfx: '讚！', effects: { diligence: 3, reputation: 7, conduct: 3, order: 2, service: 5 }, log: '你把筆記借給困惑的同學一起溫習。' },
+            { id: 'play_phone_class', label: '上堂偷玩手機打機', tag: '違規', type: 'bad', rule: '（戊）未經許可不可在校內開手機', sfx: '開波！', effects: { diligence: -8, conduct: -6, health: -2, order: -4 }, log: '你無視課堂直接打機，鄰座也跟風開機！' },
+            { id: 'throw_chalk', label: '塗污黑板・掟粉刷', tag: '嚴重違規', type: 'severe', rule: '（戊）禁止塗寫黑板及投擲粉刷', sfx: '砰！', effects: { conduct: -11, reputation: -5, order: -8 }, log: '你亂畫黑板並掟粉刷，粉筆灰滿天飛！' }
           ]
         },
         {
           id: 'corridor',
-          name: '走廊與樓梯',
+          name: '走廊樓梯',
           emoji: '🚶',
-          desc: '連接各樓層的通道。少了列隊靠左行進的約束，奔跑推撞與起哄聲此起彼落。',
+          image: 'images/loc_corridor.jpg',
           actions: [
-            {
-              id: 'help_junior',
-              label: '扶起被撞倒的低年級同學',
-              tag: '合規・互動',
-              type: 'good',
-              rule: '（丁）禮貌守則：年長的要對年幼同學加以關懷照顧',
-              sfx: '暖心！',
-              effects: { conduct: 6, reputation: 8, order: 4, service: 8 },
-              log: '你扶起在走廊被撞倒的師弟並護送他回班房，旁觀同學紛紛點讚。'
-            },
-            {
-              id: 'calm_corridor',
-              label: '勸阻奔跑・靠左安靜行進',
-              tag: '合規',
-              type: 'good',
-              rule: '（丁）列隊雙行靠左前進，禁止奔跑或嬉戲',
-              sfx: '穩住！',
-              effects: { conduct: 5, order: 5, reputation: 3 },
-              log: '你主動提醒大家別在樓梯奔跑，避免了意外發生。'
-            },
-            {
-              id: 'tease_classmate',
-              label: '戲弄嘲笑路過的同學',
-              tag: '違規・互動',
-              type: 'bad',
-              rule: '（丁）禁止欺負、戲弄及嘲笑同學',
-              sfx: '哈哈！',
-              effects: { conduct: -9, reputation: -8, order: -5 },
-              log: '你聯同幾個貪玩同學戲弄路過同學的儀容，令對方非常難堪。'
-            },
-            {
-              id: 'eat_upstairs',
-              label: '在樓上走廊邊行邊食香口膠',
-              tag: '違規',
-              type: 'bad',
-              rule: '（戊）嚴禁在樓上飲食，禁止攜帶香口膠進入校內',
-              sfx: '嚼嚼！',
-              effects: { conduct: -6, health: -3, order: -4 },
-              log: '你在樓上走廊邊飲汽水邊嚼香口膠，垃圾隨地掉落。'
-            }
+            { id: 'help_junior', label: '扶起被撞倒的師弟', tag: '合規・互動', type: 'good', rule: '（丁）關懷照顧年幼同學', sfx: '暖心！', effects: { conduct: 6, reputation: 8, order: 4, service: 8 }, log: '你扶起在走廊被撞倒的低年級同學。' },
+            { id: 'calm_corridor', label: '勸阻奔跑・靠左行進', tag: '合規', type: 'good', rule: '（丁）雙行靠左前進，禁止奔跑', sfx: '穩住！', effects: { conduct: 5, order: 5, reputation: 3 }, log: '你提醒大家別在樓梯奔跑避免意外。' },
+            { id: 'tease_classmate', label: '戲弄嘲笑路過同學', tag: '違規・互動', type: 'bad', rule: '（丁）禁止欺負、戲弄及嘲笑同學', sfx: '哈哈！', effects: { conduct: -9, reputation: -8, order: -5 }, log: '你聯同貪玩同學戲弄路過同學的儀容。' },
+            { id: 'eat_upstairs', label: '樓上飲食・嚼香口膠', tag: '違規', type: 'bad', rule: '（戊）嚴禁樓上飲食及帶香口膠', sfx: '嚼嚼！', effects: { conduct: -6, health: -3, order: -4 }, log: '你在走廊邊飲汽水邊嚼香口膠。' }
           ]
         },
         {
           id: 'playground',
-          name: '操場與禮堂',
+          name: '操場禮堂',
           emoji: '🏀',
-          desc: '全校師生集會與小息活動的空間。秩序好時朝氣蓬勃，失控時容易發生碰撞。',
+          image: 'images/loc_playground.jpg',
           actions: [
-            {
-              id: 'play_pingpong',
-              label: '按規定與同學打乒乓球',
-              tag: '合規・互動',
-              type: 'good',
-              rule: '（戊）除乒乓球外，小息不得作其他球類活動',
-              sfx: '乒乓！',
-              effects: { health: 7, reputation: 4, conduct: 2, order: 2 },
-              log: '你與同學在指定位置打乒乓球，既舒展筋骨又安全守規。'
-            },
-            {
-              id: 'rally_order',
-              label: '號召同學組成臨時秩序隊',
-              tag: '合規・領袖',
-              type: 'good',
-              rule: '（丙）操行分制：熱心服務及維護校園紀律',
-              sfx: '集結！',
-              effects: { conduct: 7, reputation: 7, order: 8, service: 12 },
-              log: '你站出來號召幾位同學協助維持操場秩序，校園混亂度明顯緩和！'
-            },
-            {
-              id: 'kick_ball',
-              label: '未經許可強行在操場大腳踢波',
-              tag: '違規',
-              type: 'bad',
-              rule: '（戊）未經老師許可，禁止在校舍內踢球',
-              sfx: '轟！',
-              effects: { health: 2, conduct: -7, reputation: -4, order: -6 },
-              log: '你一腳抽射差點打中路過同學與窗戶，引起一陣驚呼！'
-            },
-            {
-              id: 'secret_film',
-              label: '用手機偷拍同學出醜放上網',
-              tag: '嚴重違規',
-              type: 'severe',
-              rule: '（戊）除獲批准外不得在校內攝影；（庚）校內使用手機及欺凌',
-              sfx: '咔嚓！',
-              effects: { conduct: -12, reputation: -12, order: -7 },
-              log: '你偷拍同學出醜片段準備放上網，令大家對你充滿戒心與反感。'
-            }
+            { id: 'play_pingpong', label: '按規矩打乒乓球', tag: '合規・互動', type: 'good', rule: '（戊）小息僅可進行乒乓球活動', sfx: '乒乓！', effects: { health: 7, reputation: 4, conduct: 2, order: 2 }, log: '你與同學在有蓋操場安全打乒乓球。' },
+            { id: 'rally_order', label: '號召組成臨時秩序隊', tag: '合規・領袖', type: 'good', rule: '（丙）熱心服務及維護校園紀律', sfx: '集結！', effects: { conduct: 7, reputation: 7, order: 8, service: 12 }, log: '你號召同學維持操場秩序，氣氛緩和！' },
+            { id: 'kick_ball', label: '違規在操場大腳踢波', tag: '違規', type: 'bad', rule: '（戊）未經老師許可禁止踢球', sfx: '轟！', effects: { health: 2, conduct: -7, reputation: -4, order: -6 }, log: '你大腳抽射差點撞中同學與窗戶！' },
+            { id: 'secret_film', label: '偷拍同學出醜放上網', tag: '嚴重違規', type: 'severe', rule: '（戊）禁校內攝影；（庚）欺凌', sfx: '咔嚓！', effects: { conduct: -12, reputation: -12, order: -7 }, log: '你偷拍同學出醜片段，大家對你大感反感。' }
           ]
         },
         {
           id: 'tuckshop',
           name: '食物部',
           emoji: '🍱',
-          desc: '小息與午膳最熱鬧的地方。沒有排隊守則後，櫃檯前隨時會變成推擠戰場。',
+          image: 'images/loc_tuckshop.jpg',
           actions: [
-            {
-              id: 'queue_polite',
-              label: '禮貌排隊・買健康餐點',
-              tag: '合規',
-              type: 'good',
-              rule: '（丁）學生在食物部內應保持良好秩序及應有的禮貌',
-              sfx: '美味！',
-              effects: { health: 8, conduct: 4, order: 3 },
-              log: '你安靜排隊並向姨姨道謝，安心享用營養午餐補充體力。'
-            },
-            {
-              id: 'clean_tables',
-              label: '主動清理枱面垃圾',
-              tag: '合規・服務',
-              type: 'good',
-              rule: '（戊）保持校內場所設備完整、整齊及清潔',
-              sfx: '潔淨！',
-              effects: { conduct: 5, reputation: 5, order: 4, service: 8 },
-              log: '你把別人遺留的餐盒收好，食物部環境回復整潔。'
-            },
-            {
-              id: 'cut_queue',
-              label: '強行打尖插隊搶買小食',
-              tag: '違規・互動',
-              type: 'bad',
-              rule: '（丁）食物部須保持秩序與禮貌',
-              sfx: '擠！',
-              effects: { health: 2, conduct: -7, reputation: -8, order: -6 },
-              log: '你無視長龍直接插隊，引發後面同學鼓噪推撞！'
-            },
-            {
-              id: 'swear_argue',
-              label: '因碰撞與同學講粗口對罵',
-              tag: '嚴重違規',
-              type: 'severe',
-              rule: '（庚）紀律守則：說污言穢語、破壞秩序',
-              sfx: '吵爆！',
-              effects: { conduct: -11, reputation: -9, health: -4, order: -8 },
-              log: '你在食物部大爆粗口與人爭執，氣氛瞬間劍拔弩張！'
-            }
+            { id: 'queue_polite', label: '禮貌排隊・健康午餐', tag: '合規', type: 'good', rule: '（丁）食物部保持良好秩序與禮貌', sfx: '美味！', effects: { health: 8, conduct: 4, order: 3 }, log: '你安靜排隊並享用健康午餐。' },
+            { id: 'clean_tables', label: '主動清理枱面垃圾', tag: '合規・服務', type: 'good', rule: '（戊）保持校內場所整齊清潔', sfx: '潔淨！', effects: { conduct: 5, reputation: 5, order: 4, service: 8 }, log: '你把別人遺留的餐盒收好保持整潔。' },
+            { id: 'cut_queue', label: '強行打尖插隊搶小食', tag: '違規・互動', type: 'bad', rule: '（丁）食物部須守秩序禮貌', sfx: '擠！', effects: { health: 2, conduct: -7, reputation: -8, order: -6 }, log: '你直接插隊引發後面同學鼓噪推撞！' },
+            { id: 'swear_argue', label: '碰撞後講粗口對罵', tag: '嚴重違規', type: 'severe', rule: '（庚）說污言穢語、破壞秩序', sfx: '吵爆！', effects: { conduct: -11, reputation: -9, health: -4, order: -8 }, log: '你在食物部爆粗對罵，場面劍拔弩張！' }
           ]
         },
         {
           id: 'library',
-          name: '圖書館與服務角',
+          name: '圖書館',
           emoji: '📚',
-          desc: '校園內最後一片清靜綠洲，適合溫習、休息或參與校內義務服務。',
+          image: 'images/loc_library.jpg',
           actions: [
-            {
-              id: 'self_study',
-              label: '靜心溫習・預習測驗',
-              tag: '合規',
-              type: 'good',
-              rule: '（己）依指示做好功課及依時溫習',
-              sfx: '領悟！',
-              effects: { diligence: 9, conduct: 3, health: 2, order: 2 },
-              log: '你把握空檔認真溫習，對下午的課堂與測驗充滿信心。'
-            },
-            {
-              id: 'volunteer_help',
-              label: '幫忙整理書架與校務物資',
-              tag: '合規・服務',
-              type: 'good',
-              rule: '（丙）積極參與校內服務',
-              sfx: '加分！',
-              effects: { conduct: 5, reputation: 6, order: 4, service: 12 },
-              log: '你協助整理凌亂的圖書，為失序的校園保留了一絲秩序。'
-            },
-            {
-              id: 'copy_homework',
-              label: '直接抄襲同學功課交差',
-              tag: '違規',
-              type: 'bad',
-              rule: '（己）功課須依時繳交並禁止抄襲',
-              sfx: '刷刷！',
-              effects: { diligence: -7, conduct: -8, reputation: -3, order: -2 },
-              log: '你照抄同學的功課交差，雖然省了時間，卻完全沒學到內容。'
-            },
-            {
-              id: 'rest_nap',
-              label: '安靜閉目養神回復體力',
-              tag: '中性',
-              type: 'neutral',
-              rule: '妥善照顧個人作息與健康',
-              sfx: '呼…',
-              effects: { health: 9, diligence: -1 },
-              log: '你在安靜角落小睡片刻，疲勞一掃而空。'
-            }
+            { id: 'self_study', label: '靜心溫習・預習測驗', tag: '合規', type: 'good', rule: '（己）依時做好功課及溫習', sfx: '領悟！', effects: { diligence: 9, conduct: 3, health: 2, order: 2 }, log: '你把握空檔靜心溫習，信心滿滿。' },
+            { id: 'volunteer_help', label: '幫忙整理書架物資', tag: '合規・服務', type: 'good', rule: '（丙）積極參與校內服務', sfx: '加分！', effects: { conduct: 5, reputation: 6, order: 4, service: 12 }, log: '你協助整理凌亂圖書，守護校園清靜。' },
+            { id: 'copy_homework', label: '抄襲同學功課交差', tag: '違規', type: 'bad', rule: '（己）功課禁止抄襲', sfx: '刷刷！', effects: { diligence: -7, conduct: -8, reputation: -3, order: -2 }, log: '你照抄功課交差，沒真正學會內容。' },
+            { id: 'rest_nap', label: '安靜閉目養神回體力', tag: '中性', type: 'neutral', rule: '妥善照顧個人作息', sfx: '呼…', effects: { health: 9, diligence: -1 }, log: '你在安靜角落小睡片刻回復精神。' }
           ]
         },
         {
           id: 'restricted',
-          name: '校舍禁區與校門外',
+          name: '禁區實驗室',
           emoji: '🚧',
-          desc: '包含未開放的實驗室、教員室及校門外後巷。平時嚴禁擅入，今日卻無人看守…',
+          image: 'images/loc_restricted.jpg',
           actions: [
-            {
-              id: 'report_danger',
-              label: '鎖好未關門的實驗室並通知老師',
-              tag: '合規・守護',
-              type: 'good',
-              rule: '（戊）未經准許不得進入實驗室，愛護學校公物與安全',
-              sfx: '安全！',
-              effects: { conduct: 8, reputation: 6, order: 6, service: 10 },
-              log: '你發現實驗室門大開，立即提醒老師關妥，避免化學品意外！'
-            },
-            {
-              id: 'sneak_lab',
-              label: '擅闖實驗室把玩儀器',
-              tag: '嚴重違規',
-              type: 'severe',
-              rule: '（戊）無教師帶領不得進入實驗室；（庚）擅進學校禁區',
-              sfx: '啪嚓！',
-              effects: { conduct: -13, health: -7, order: -8 },
-              log: '你擅自進入實驗室弄跌玻璃器皿，差點割傷自己！'
-            },
-            {
-              id: 'skip_school',
-              label: '未經批准擅自離校早退逛街',
-              tag: '嚴重違規',
-              type: 'severe',
-              rule: '（庚）曠課、上課時間未經學校批准而自行離開學校或早退',
-              sfx: '溜！',
-              effects: { diligence: -14, conduct: -15, reputation: -5, order: -6 },
-              log: '你趁沒人看守偷偷溜出校門，錯過重要課堂並引發班級跟風曠課！'
-            },
-            {
-              id: 'borrow_money_force',
-              label: '未經批准向同學強行借錢',
-              tag: '嚴重違規',
-              type: 'severe',
-              rule: '（庚）未經班主任批准向同學借錢／欺凌恐嚇',
-              sfx: '壓迫！',
-              effects: { conduct: -14, reputation: -14, order: -7 },
-              log: '你在偏僻走廊向同學伸手借錢，令對方非常害怕並傳遍全班。'
-            }
+            { id: 'report_danger', label: '關好實驗室門通知老師', tag: '合規・守護', type: 'good', rule: '（戊）不得擅入實驗室，守護安全', sfx: '安全！', effects: { conduct: 8, reputation: 6, order: 6, service: 10 }, log: '你及時通知老師鎖好實驗室，避免意外！' },
+            { id: 'sneak_lab', label: '擅闖實驗室玩弄儀器', tag: '嚴重違規', type: 'severe', rule: '（庚）擅進學校禁區及破壞公物', sfx: '啪嚓！', effects: { conduct: -13, health: -7, order: -8 }, log: '你擅闖實驗室打碎器皿差點割傷自己！' },
+            { id: 'skip_school', label: '未經批准擅自早退離校', tag: '嚴重違規', type: 'severe', rule: '（庚）曠課或未經批准自行離校', sfx: '溜！', effects: { diligence: -14, conduct: -15, reputation: -5, order: -6 }, log: '你偷偷溜出校門逛街，帶動全班跟風曠課！' },
+            { id: 'borrow_money_force', label: '私下向同學強行借錢', tag: '嚴重違規', type: 'severe', rule: '（庚）未經批准向同學借錢／欺凌', sfx: '壓迫！', effects: { conduct: -14, reputation: -14, order: -7 }, log: '你強行向同學借錢令對方極度恐懼。' }
           ]
         }
       ];
 
-      // 34 Smart AI NPC Classmates (making 35 total with the player)
+      // Preload location manga images for Canvas rendering
+      const locImages = {};
+      LOCATIONS.forEach((loc) => {
+        const img = new Image();
+        img.src = loc.image;
+        locImages[loc.id] = img;
+      });
+
+      // Preload all 20 full-combinatorial Japanese manga player sprites (5 outfits x 2 hair/accessory styles x 2 genders) + NPCs
+      const CHAR_SPRITE_PATHS = {
+        boy_neat_black: 'images/char_boy_neat.png',
+        boy_neat_dyed: 'images/char_boy_neat_dyed.png',
+        boy_windbreaker_black: 'images/char_boy_windbreaker.png',
+        boy_windbreaker_dyed: 'images/char_boy_windbreaker_dyed.png',
+        boy_messy_black: 'images/npc_rebel.png',
+        boy_messy_dyed: 'images/char_boy_messy_dyed.png',
+        boy_leather_black: 'images/char_boy_leather.png',
+        boy_leather_dyed: 'images/char_boy_leather_dyed.png',
+        boy_casual_black: 'images/char_boy_casual_black.png',
+        boy_casual_dyed: 'images/char_boy_rebel.png',
+
+        girl_neat_black: 'images/char_girl_neat.png',
+        girl_neat_dyed: 'images/char_girl_neat_dyed.png',
+        girl_windbreaker_black: 'images/npc_follower.png',
+        girl_windbreaker_dyed: 'images/char_girl_windbreaker_dyed.png',
+        girl_messy_black: 'images/char_girl_messy.png',
+        girl_messy_dyed: 'images/char_girl_messy_dyed.png',
+        girl_leather_black: 'images/char_girl_leather.png',
+        girl_leather_dyed: 'images/char_girl_leather_dyed.png',
+        girl_casual_black: 'images/char_girl_casual_black.png',
+        girl_casual_dyed: 'images/char_girl_rebel.png',
+
+        boy_neat: 'images/char_boy_neat.png',
+        boy_rebel: 'images/char_boy_rebel.png',
+        girl_neat: 'images/char_girl_neat.png',
+        npc_leader: 'images/npc_leader.png',
+        npc_follower: 'images/npc_follower.png',
+        npc_rebel: 'images/npc_rebel.png'
+      };
+      const charImages = {};
+      Object.entries(CHAR_SPRITE_PATHS).forEach(([k, path]) => {
+        const img = new Image();
+        img.src = path;
+        charImages[k] = img;
+      });
+
+      // Exact combinatorial lookup: Uniform + Coat + Hair/Accessories independently control the character illustration!
+      function getPlayerSpriteKey() {
+        const g = state.gender === 'girl' ? 'girl' : 'boy';
+        const { uniform, coat, hair } = state.prep;
+        const h = hair === 'dyed' ? 'dyed' : 'black';
+        let outfit = 'neat';
+        if (uniform === 'casual') outfit = 'casual';
+        else if (coat === 'trendy') outfit = 'leather';
+        else if (coat === 'windbreaker') outfit = 'windbreaker';
+        else if (uniform === 'messy') outfit = 'messy';
+        return `${g}_${outfit}_${h}`;
+      }
+
+      function getNpcSpriteKey(npc) {
+        if (npc.arch === 'leader') return 'npc_leader';
+        if (npc.arch === 'helper') return npc.id % 2 === 0 ? 'girl_neat' : 'npc_leader';
+        if (npc.arch === 'follower') return npc.id % 2 === 0 ? 'npc_follower' : 'boy_neat';
+        if (npc.arch === 'prankster') return 'npc_rebel';
+        return npc.id % 2 === 0 ? 'boy_rebel' : 'npc_rebel';
+      }
+
+      // 34 Smart AI NPC Classmates (35 total with player)
       const NPC_ROSTER_DATA = [
         ['陳樂軒', 'leader'], ['林詩雅', 'leader'], ['黃梓軒', 'leader'], ['李嘉欣', 'leader'], ['何俊諺', 'leader'], ['鄭芷晴', 'leader'],
         ['周俊傑', 'helper'], ['吳詠琳', 'helper'], ['梁浩然', 'helper'], ['郭思敏', 'helper'], ['蔡子謙', 'helper'], ['許曉彤', 'helper'], ['鄧家朗', 'helper'],
@@ -1074,14 +994,13 @@
       ];
 
       const ARCHETYPE_INFO = {
-        leader: { badge: '自律派', emoji: '📘', color: 'bg-blue-100' },
-        helper: { badge: '熱心派', emoji: '💛', color: 'bg-emerald-100' },
-        follower: { badge: '跟風派', emoji: '👀', color: 'bg-zinc-100' },
-        prankster: { badge: '貪玩派', emoji: '😜', color: 'bg-amber-100' },
-        rebel: { badge: '叛逆派', emoji: '🔥', color: 'bg-rose-100' }
+        leader: { badge: '自律派', emoji: '📘', color: 'bg-blue-100', jacket: '#1e3a8a', hair: '#18181b' },
+        helper: { badge: '熱心派', emoji: '💛', color: 'bg-emerald-100', jacket: '#0f766e', hair: '#27272a' },
+        follower: { badge: '跟風派', emoji: '👀', color: 'bg-zinc-100', jacket: '#475569', hair: '#334155' },
+        prankster: { badge: '貪玩派', emoji: '😜', color: 'bg-amber-100', jacket: '#d97706', hair: '#78350f' },
+        rebel: { badge: '叛逆派', emoji: '🔥', color: 'bg-rose-100', jacket: '#b91c1c', hair: '#f59e0b' }
       };
 
-      // Scheduled Story Events (Trigger at exact school timetable moments)
       const SCHEDULED_EVENTS = [
         {
           id: 'ev_assembly',
@@ -1089,36 +1008,12 @@
           tag: '早會震撼彈',
           icon: '📢',
           title: '全校廣播：今日取消所有校規一天！',
-          desc: '早會第一次鐘聲響起，廣播卻突然宣布：「為讓同學體驗無規束校園，今日所有校規暫停生效！」禮堂瞬間沸騰，幾位叛逆派同學立刻拿出手機大聲叫囂。',
-          ruleHint: '對應《學生守則》（丁）早會第一次鐘聲響後須迅速齊集排列並保持肅靜。',
+          desc: '早會鐘聲響起，廣播卻突然宣布：「今日所有校規暫停生效！」禮堂瞬間沸騰，叛逆派同學立刻拿出手機大聲叫囂。',
+          ruleHint: '對應《學生守則》（丁）早會第一次鐘聲響後須迅速排隊並保持肅靜。',
           choices: [
-            {
-              text: '保持肅立安靜，提醒身邊同學別起哄',
-              tag: '合規',
-              type: 'good',
-              sfx: '肅靜！',
-              rule: '（丁）早會保持肅靜專注',
-              effects: { conduct: 8, reputation: 5, order: 6 },
-              log: '你在早會混亂中保持冷靜肅立，穩住了班級一半人的秩序。'
-            },
-            {
-              text: '跟著大家一起拍手起哄、大聲傾計',
-              tag: '違規',
-              type: 'bad',
-              sfx: '嘩！！',
-              rule: '（丁）集會時避免不必要傾談或擾亂秩序',
-              effects: { conduct: -6, reputation: 2, order: -7 },
-              log: '你跟著全場起哄，早會幾乎無法繼續進行。'
-            },
-            {
-              text: '拿出手機開直播拍下混亂場面',
-              tag: '嚴重違規',
-              type: 'severe',
-              sfx: '直播！',
-              rule: '（戊）未經許可不可在校內開啟手機及攝影',
-              effects: { conduct: -11, reputation: -4, order: -10 },
-              log: '你高舉手機直播早會失控畫面，刺激更多同學開始失控！'
-            }
+            { text: '保持肅立安靜，提醒身邊同學別起哄', tag: '合規', type: 'good', sfx: '肅靜！', rule: '（丁）早會保持肅靜專注', effects: { conduct: 8, reputation: 5, order: 6 }, log: '你在早會混亂中保持冷靜肅立，穩住一半秩序。' },
+            { text: '跟著大家拍手起哄、大聲傾計', tag: '違規', type: 'bad', sfx: '嘩！！', rule: '（丁）集會時避免不必要傾談', effects: { conduct: -6, reputation: 2, order: -7 }, log: '你跟著全場起哄，早會幾乎無法進行。' },
+            { text: '高舉手機開直播拍下混亂場面', tag: '嚴重違規', type: 'severe', sfx: '直播！', rule: '（戊）禁在校內開啟手機及攝影', effects: { conduct: -11, reputation: -4, order: -10 }, log: '你開直播刺激更多同學失控！' }
           ]
         },
         {
@@ -1126,37 +1021,13 @@
           time: 598,
           tag: '第一個小息・同學互動',
           icon: '😜',
-          title: '小息風波：貪玩派同學聯手戲弄新生！',
-          desc: '09:55 第一個小息，方偉傑與幾位同學把一名低年級同學的書包搶走並傳來傳去嘲笑，還笑著把書包拋向你：「反正今日冇校規，一齊玩啦！」',
-          ruleHint: '對應《學生守則》（丁）同學間要互愛，禁止欺負、戲弄及嘲笑同學；（庚）欺凌同學。',
+          title: '小息風波：貪玩派聯手戲弄低年級同學！',
+          desc: '09:55 小息，方偉傑等人把一名師弟的書包拋來拋去嘲笑，還拋向你：「今日冇校規，一齊玩啦！」',
+          ruleHint: '對應《學生守則》（丁）禁止欺負、戲弄及嘲笑同學；（庚）欺凌同學。',
           choices: [
-            {
-              text: '接住書包直接還給低年級同學，嚴正制止他們',
-              tag: '正義守護',
-              type: 'good',
-              sfx: '帥氣！',
-              rule: '（丁）關懷照顧年幼同學、反對欺凌',
-              effects: { conduct: 9, reputation: 10, order: 7, service: 10 },
-              log: '你挺身而出還回書包並制止戲弄行為，全場同學投以敬佩目光。'
-            },
-            {
-              text: '不想惹麻煩，把書包放地上轉身走開',
-              tag: '旁觀',
-              type: 'neutral',
-              sfx: '閃人…',
-              rule: '消極旁觀令校園失序惡化',
-              effects: { conduct: -2, reputation: -4, order: -4 },
-              log: '你選擇明哲保身走開，但心裡隱隱覺得不太好受。'
-            },
-            {
-              text: '順手把書包拋得更遠一起起哄大笑',
-              tag: '欺凌違規',
-              type: 'severe',
-              sfx: '過火！',
-              rule: '（庚）紀律守則：欺凌及戲弄同學',
-              effects: { conduct: -14, reputation: -12, order: -9 },
-              log: '你加入了戲弄行列，低年級同學委屈落淚，旁觀同學對你極度反感。'
-            }
+            { text: '接住書包還給師弟，嚴正制止他們', tag: '正義守護', type: 'good', sfx: '帥氣！', rule: '（丁）關懷年幼同學、反對欺凌', effects: { conduct: 9, reputation: 10, order: 7, service: 10 }, log: '你挺身還回書包並制止戲弄，贏得全場敬佩。' },
+            { text: '不想惹麻煩，把書包放地上走開', tag: '旁觀', type: 'neutral', sfx: '閃人…', rule: '消極旁觀令校園失序惡化', effects: { conduct: -2, reputation: -4, order: -4 }, log: '你明哲保身走開，心裡隱隱不安。' },
+            { text: '順手把書包拋得更遠一起大笑', tag: '欺凌違規', type: 'severe', sfx: '過火！', rule: '（庚）欺凌及戲弄同學', effects: { conduct: -14, reputation: -12, order: -9 }, log: '你加入戲弄令師弟委屈落淚，旁人對你反感。' }
           ]
         },
         {
@@ -1164,37 +1035,13 @@
           time: 775,
           tag: '午膳抉擇',
           icon: '🍱',
-          title: '午膳時間：食物部大排長龍與校外誘惑',
-          desc: '12:45 午膳鐘響！食物部因為不少人打尖而大混亂。此時叛逆派的馮志強拉住你：「入面亂到買唔到飯啦，不如跟我哋翻出校外後巷，聽講有人帶咗電子煙同啤牌！」',
-          ruleHint: '對應《學生守則》（庚）擅自離校、吸煙／賭博／結黨均屬嚴重違規，更可能觸犯法律！',
+          title: '午膳時間：食物部大亂與後巷不良誘惑',
+          desc: '12:45 午膳！食物部因打尖大混亂，叛逆派馮志強拉住你：「不如跟我哋溜出校外後巷，有人帶咗電子煙同啤牌！」',
+          ruleHint: '對應《學生守則》（庚）擅自離校、吸煙／賭博／結黨均屬嚴重違規，更可能觸法！',
           choices: [
-            {
-              text: '堅決拒絕！留在食物部幫手排隊維持秩序',
-              tag: '守法自律',
-              type: 'good',
-              sfx: '堅定！',
-              rule: '（庚）遠離煙酒賭博與結黨，守護食物部秩序',
-              effects: { conduct: 10, health: 6, reputation: 8, order: 8, service: 10 },
-              log: '你果斷拒絕不良誘惑，並協助維持食物部排隊秩序，順利吃上健康午餐。'
-            },
-            {
-              text: '婉拒後巷邀請，獨自買麵包去圖書館安靜吃',
-              tag: '自保',
-              type: 'neutral',
-              sfx: '呼～',
-              rule: '避開嚴重違規，保持基本底線',
-              effects: { health: 5, conduct: 3, diligence: 2 },
-              log: '你避開了危險誘惑，安靜度過午膳時間。'
-            },
-            {
-              text: '貪新鮮跟他們溜出後巷圍觀賭博與試吸一口',
-              tag: '觸碰紅線',
-              type: 'severe',
-              sfx: '危險！！',
-              rule: '（庚）擅自離校、吸煙及賭博（嚴重觸犯校規與法例）',
-              effects: { conduct: -22, health: -16, reputation: -12, diligence: -6, order: -10, legalFlag: true },
-              log: '你一時好奇跨過紅線參與後巷違禁活動，不僅嗆得頭暈，更被人拍下證據！'
-            }
+            { text: '堅決拒絕！留在食物部幫手排隊維持秩序', tag: '守法自律', type: 'good', sfx: '堅定！', rule: '（庚）遠離煙酒賭博，守護秩序', effects: { conduct: 10, health: 6, reputation: 8, order: 8, service: 10 }, log: '你果斷拒絕不良誘惑並協助維持食物部秩序。' },
+            { text: '婉拒邀請，買麵包去圖書館安靜吃', tag: '自保', type: 'neutral', sfx: '呼～', rule: '避開嚴重違規，守住底線', effects: { health: 5, conduct: 3, diligence: 2 }, log: '你避開危險誘惑，安靜度過午膳。' },
+            { text: '貪新鮮溜出後巷圍觀賭博與試吸一口', tag: '觸碰紅線', type: 'severe', sfx: '危險！！', rule: '（庚）擅自離校、吸煙及賭博（嚴重違法違規）', effects: { conduct: -22, health: -16, reputation: -12, diligence: -6, order: -10, legalFlag: true }, log: '你跨過紅線參與後巷違禁活動，更被人拍下證據！' }
           ]
         },
         {
@@ -1202,37 +1049,13 @@
           time: 882,
           tag: '第 8 節・突擊測驗',
           icon: '📝',
-          title: '下午測驗：旁邊同學遞來「貓紙」與手機答案',
-          desc: '14:40 第 8 節突擊測驗！由於今日沒有校規監管，好幾位同學公然拿手機查答案。坐你旁邊的跟風派同學悄悄把寫滿答案的紙條推過來：「快抄啦，今日唔會抓作弊㗎！」',
-          ruleHint: '對應《學生守則》（庚）考試作弊可被扣操行分 8 至 20 分，並嚴重損害個人誠信。',
+          title: '下午測驗：旁邊同學遞來「貓紙」答案',
+          desc: '14:40 突擊測驗！沒了校規監管，好幾人公然查手機。鄰座悄悄推來答案紙條：「快抄啦，今日唔會抓作弊㗎！」',
+          ruleHint: '對應《學生守則》（庚）考試作弊可扣操行分 8 至 20 分，嚴重損害誠信。',
           choices: [
-            {
-              text: '把紙條推回去，憑自己實力誠實作答',
-              tag: '誠信至上',
-              type: 'good',
-              sfx: '誠實！',
-              rule: '（己）（庚）誠實應考，拒絕作弊與抄襲',
-              effects: { conduct: 10, diligence: 8, reputation: 6, order: 4 },
-              log: '你拒絕作弊，憑真實力完成測驗，內心坦蕩踏實。'
-            },
-            {
-              text: '只偷瞄一兩題選擇題，其餘自己做',
-              tag: '僥倖作弊',
-              type: 'bad',
-              sfx: '心虛…',
-              rule: '（庚）考試作弊',
-              effects: { conduct: -10, diligence: -4, reputation: -5, order: -4 },
-              log: '你抱著僥倖心態偷看了答案，卻被後排同學看得一清二楚。'
-            },
-            {
-              text: '直接開手機搜答案，還順便傳給整個群組',
-              tag: '集體作弊',
-              type: 'severe',
-              sfx: '崩壞！',
-              rule: '（庚）考試作弊及未經許可在校內使用手機',
-              effects: { conduct: -18, diligence: -12, reputation: -10, order: -9 },
-              log: '你帶頭在群組瘋傳測驗答案，令整場測驗徹底失去公平與意義。'
-            }
+            { text: '推回紙條，憑自己實力誠實作答', tag: '誠信至上', type: 'good', sfx: '誠實！', rule: '（己）（庚）誠實應考，拒絕作弊', effects: { conduct: 10, diligence: 8, reputation: 6, order: 4 }, log: '你拒絕作弊，憑實力完成測驗，坦蕩踏實。' },
+            { text: '只偷瞄一兩題選擇題，其餘自己做', tag: '僥倖作弊', type: 'bad', sfx: '心虛…', rule: '（庚）考試作弊', effects: { conduct: -10, diligence: -4, reputation: -5, order: -4 }, log: '你心存僥倖偷看答案，被後排同學看見。' },
+            { text: '開手機搜答案並傳給全班群組', tag: '集體作弊', type: 'severe', sfx: '崩壞！', rule: '（庚）集體作弊及違規用手機', effects: { conduct: -18, diligence: -12, reputation: -10, order: -9 }, log: '你帶頭在群組瘋傳答案，測驗徹底失去公平。' }
           ]
         },
         {
@@ -1240,131 +1063,35 @@
           time: 928,
           tag: '放學前終極危機',
           icon: '🔥',
-          title: '15:28 校園危機：衝突一觸即發！',
-          desc: '臨近放學，整天累積的無秩序終於爆發！兩批同學因為早上的推撞與偷拍影片在走廊發生激烈爭執，有人舉起椅子準備動手打架，周圍同學不知所措！',
+          title: '15:28 校園危機：走廊衝突一觸即發！',
+          desc: '整天累積的混亂終於爆發！兩批同學因推撞與偷拍在走廊激烈爭執，有人舉起椅子準備動手打架！',
           ruleHint: '對應《學生守則》（庚）打架、毆打、破壞公物及觸犯法律將導致最嚴重後果。',
           choices: [
-            {
-              text: '立即大聲制止並聯同自律同學拉開雙方、通報老師',
-              tag: '挺身守護',
-              type: 'good',
-              sfx: '英雄！',
-              rule: '維護校園安全、防止暴力與違法行為',
-              effects: { conduct: 12, reputation: 12, order: 14, service: 15 },
-              log: '你在危急關頭冷靜化解衝突並即時通知老師，成功阻止了一場流血打鬥！'
-            },
-            {
-              text: '趁亂保護好自己書包，安全退回課室等待放學',
-              tag: '冷靜避險',
-              type: 'neutral',
-              sfx: '避險',
-              rule: '保護自身安全，遠離暴力衝突',
-              effects: { health: 4, conduct: 2, order: -3 },
-              log: '你冷靜遠離衝突現場，保護了自己不受傷害。'
-            },
-            {
-              text: '熱血上頭加入推撞，甚至順手踢翻桌椅出氣',
-              tag: '暴力失控',
-              type: 'severe',
-              sfx: '大亂鬥！',
-              rule: '（庚）打架、毆打同學及惡意破壞公物（涉及刑事責任）',
-              effects: { conduct: -24, health: -18, reputation: -15, order: -16, legalFlag: true },
-              log: '你捲入了混亂打鬥並損毀公物，不僅自己掛彩，更驚動警方與校方介入！'
-            }
+            { text: '立即制止並聯同同學拉開雙方、通報老師', tag: '挺身守護', type: 'good', sfx: '英雄！', rule: '維護校園安全、防止暴力衝突', effects: { conduct: 12, reputation: 12, order: 14, service: 15 }, log: '你冷靜化解衝突並通知老師，阻止了流血事件！' },
+            { text: '保護好書包，安全退回課室等待放學', tag: '冷靜避險', type: 'neutral', sfx: '避險', rule: '保護自身安全，遠離暴力', effects: { health: 4, conduct: 2, order: -3 }, log: '你冷靜遠離衝突現場，確保自身安全。' },
+            { text: '加入推撞並踢翻桌椅出氣', tag: '暴力失控', type: 'severe', sfx: '大亂鬥！', rule: '（庚）打架毆打及破壞公物（涉刑事責任）', effects: { conduct: -24, health: -18, reputation: -15, order: -16, legalFlag: true }, log: '你捲入打鬥並損毀公物，驚動警方與校方介入！' }
           ]
         }
       ];
 
-      // 8 Distinct Endings (2 Positive, 2 Neutral, 2 Cautionary, 2 Tragic)
       const ENDINGS = [
-        {
-          id: 1,
-          category: '正向結局・頂級',
-          badgeClass: 'bg-yellow-300 text-zinc-900',
-          title: '秩序守護者・社會領袖',
-          image: 'images/ending_1.jpg',
-          story: '即使在毫無校規約束的一天，你依然堅持自律、誠信與同理心，更在混亂中挺身團結同學重建秩序。這份發自內心的法治與擔當，讓你順利考入心儀大學，畢業後成為備受敬重的公共領袖與專業人士，用行動守護社會公平。',
-          reflection: '真正的自由，源於內心的自律。當沒有人監督你時，你依然選擇做對的事，這就是領袖的起點。'
-        },
-        {
-          id: 2,
-          category: '正向結局・熱血',
-          badgeClass: 'bg-emerald-300 text-zinc-900',
-          title: '團隊支柱・仁心專才',
-          image: 'images/ending_2.jpg',
-          story: '在沒有校規的日子裡，你最關心的始終是身邊同學的安全與感受。你扶起弱小、樂於助人、保持健康作息，贏得全班真誠的信任。長大後你投身教育、社工或醫療界，成為溫暖無數人的團隊支柱。',
-          reflection: '校規的背後是對他人的尊重與關愛——你用善意證明了，守規矩其實是在保護身邊每一個人。'
-        },
-        {
-          id: 3,
-          category: '中性結局・創意',
-          badgeClass: 'bg-sky-300 text-zinc-900',
-          title: '破格創作者・自由靈魂',
-          image: 'images/ending_3.jpg',
-          story: '你在無校規日試著打破了一點儀容與日常常規，但始終守住了「不傷害別人、不觸犯底線」的原則。你不甘於傳統框架，畢業後成為獨立設計師與創作者——並在職場上深刻體會到：再自由的創作，也離不開合約精神與自我管理。',
-          reflection: '創意可以跳出框架，但誠信、尊重與自律，永遠是自由飛翔的安全網。'
-        },
-        {
-          id: 4,
-          category: '中性結局・寫實',
-          badgeClass: 'bg-zinc-300 text-zinc-900',
-          title: '隨波逐流・迷惘上班族',
-          image: 'images/ending_4.jpg',
-          story: '那一天你既沒有闖下大禍，也沒有在混亂中站出來。別人鬆懈你跟著偷懶，走廊失序你選擇沉默。多年後，你在擠迫的通勤車廂中過著得過且過的平淡日子，偶爾會想：如果當初多一份自律與勇氣，人生會不會更精彩？',
-          reflection: '習慣決定命運。當人習慣把決定權交給「反正大家都這樣」，便會不知不覺失去掌握人生的方向盤。'
-        },
-        {
-          id: 5,
-          category: '警示結局・習慣',
-          badgeClass: 'bg-orange-300 text-zinc-900',
-          title: '自律崩壞・錯失前程',
-          image: 'images/ending_5.jpg',
-          story: '賴床、上堂打機、抄功課、忽略健康……當外在校規消失，即時享樂迅速吞噬了你的專注力與作息。公開試失利後，面對堆積如山的試卷與錯失的升學機會，你才懊悔當初以為「沒人管好爽」，其實最吃虧的是未來的自己。',
-          reflection: '校規看似嚴格，實質是在幫我們建立受益終身的生活節奏與學習能力。放棄自律，代價終將由自己承擔。'
-        },
-        {
-          id: 6,
-          category: '警示結局・誠信',
-          badgeClass: 'bg-indigo-300 text-zinc-900',
-          title: '信用破產・孤立無援',
-          image: 'images/ending_6.jpg',
-          story: '你趁沒有校規的一天作弊、插隊、戲弄同學甚至偷拍嘲笑他人。雖然當日沒被老師記過，但同學都看在眼裡。失去了最寶貴的誠信與口碑，無論在求學還是日後職場，大家都對你敬而遠之，令你在雨夜中倍感孤單。',
-          reflection: '校規可以暫停一天，但「誠信」與「人品」的紀錄永遠不會清零。失去信任，比被罰留堂更難挽回。'
-        },
-        {
-          id: 7,
-          category: '悲劇結局・失序反噬',
-          badgeClass: 'bg-rose-400 text-white',
-          title: '失控校園・無辜代價',
-          image: 'images/ending_7.jpg',
-          story: '全校秩序在連串違規中徹底崩盤！翻倒的桌椅、飛舞的試卷與失控的衝突讓校園變成混亂現場，連你自己在推撞與惡作劇中身心受創，被迫停學休養，升學進度大受打擊。望著滿目瘡痍的課室，你終於明白沒有規則的恐怖。',
-          reflection: '當每個人都只顧自己的「絕對自由」，結果是沒有人能擁有安全與自由。秩序一旦崩塌，所有人都會成為受害者。'
-        },
-        {
-          id: 8,
-          category: '悲劇結局・法治紅線',
-          badgeClass: 'bg-red-700 text-white',
-          title: '跨越紅線・法網難逃',
-          image: 'images/ending_8.jpg',
-          story: '你誤以為「沒有校規」就等於「沒有後果」，從破壞公物、暴力打鬥到觸碰煙酒賭博與嚴重違規，一步步跨過了法律紅線。等待你的不再是校內的留堂或訓話，而是冰冷的調查室、案底與黯淡的前途。',
-          reflection: '校規是保護青少年成長的安全緩衝區；一旦漠視底線踏入社會法網，為行為付出的代價將會影響一生。'
-        }
+        { id: 1, category: '正向結局・頂級', badgeClass: 'bg-yellow-300 text-zinc-900', title: '秩序守護者・社會領袖', image: 'images/ending_1.jpg', story: '即使在毫無校規約束的一天，你依然堅持自律、誠信與同理心，更在混亂中挺身團結同學重建秩序。這份發自內心的法治與擔當，讓你順利考入心儀大學，畢業後成為備受敬重的公共領袖與專業人士，用行動守護社會公平。', reflection: '真正的自由，源於內心的自律。當沒有人監督你時，你依然選擇做對的事，這就是領袖的起點。' },
+        { id: 2, category: '正向結局・熱血', badgeClass: 'bg-emerald-300 text-zinc-900', title: '團隊支柱・仁心專才', image: 'images/ending_2.jpg', story: '在沒有校規的日子裡，你最關心的始終是身邊同學的安全與感受。你扶起弱小、樂於助人、保持健康作息，贏得全班真誠的信任。長大後你投身教育、社工或醫療界，成為溫暖無數人的團隊支柱。', reflection: '校規的背後是對他人的尊重與關愛——你用善意證明了，守規矩其實是在保護身邊每一個人。' },
+        { id: 3, category: '中性結局・創意', badgeClass: 'bg-sky-300 text-zinc-900', title: '破格創作者・自由靈魂', image: 'images/ending_3.jpg', story: '你在無校規日試著打破了一點儀容與日常常規，但始終守住了「不傷害別人、不觸犯底線」的原則。你不甘於傳統框架，畢業後成為獨立設計師與創作者——並在職場上深刻體會到：再自由的創作，也離不開合約精神與自我管理。', reflection: '創意可以跳出框架，但誠信、尊重與自律，永遠是自由飛翔的安全網。' },
+        { id: 4, category: '中性結局・寫實', badgeClass: 'bg-zinc-300 text-zinc-900', title: '隨波逐流・迷惘上班族', image: 'images/ending_4.jpg', story: '那一天你既沒有闖下大禍，也沒有在混亂中站出來。別人鬆懈你跟著偷懶，走廊失序你選擇沉默。多年後，你在擠迫的通勤車廂中過著得過且過的平淡日子，偶爾會想：如果當初多一份自律與勇氣，人生會不會更精彩？', reflection: '習慣決定命運。當人習慣把決定權交給「反正大家都這樣」，便會不知不覺失去掌握人生的方向盤。' },
+        { id: 5, category: '警示結局・習慣', badgeClass: 'bg-orange-300 text-zinc-900', title: '自律崩壞・錯失前程', image: 'images/ending_5.jpg', story: '賴床、上堂打機、抄功課、忽略健康……當外在校規消失，即時享樂迅速吞噬了你的專注力與作息。公開試失利後，面對堆積如山的試卷與錯失的升學機會，你才懊悔當初以為「沒人管好爽」，其實最吃虧的是未來的自己。', reflection: '校規看似嚴格，實質是在幫我們建立受益終身的生活節奏與學習能力。放棄自律，代價終將由自己承擔。' },
+        { id: 6, category: '警示結局・誠信', badgeClass: 'bg-indigo-300 text-zinc-900', title: '信用破產・孤立無援', image: 'images/ending_6.jpg', story: '你趁沒有校規的一天作弊、插隊、戲弄同學甚至偷拍嘲笑他人。雖然當日沒被老師記過，但同學都看在眼裡。失去了最寶貴的誠信與口碑，無論在求學還是日後職場，大家都對你敬而遠之，令你在雨夜中倍感孤單。', reflection: '校規可以暫停一天，但「誠信」與「人品」的紀錄永遠不會清零。失去信任，比被罰留堂更難挽回。' },
+        { id: 7, category: '悲劇結局・失序反噬', badgeClass: 'bg-rose-400 text-white', title: '失控校園・無辜代價', image: 'images/ending_7.jpg', story: '全校秩序在連串違規中徹底崩盤！翻倒的桌椅、飛舞的試卷與失控的衝突讓校園變成混亂現場，連你自己在推撞與惡作劇中身心受創，被迫停學休養，升學進度大受打擊。望著滿目瘡痍的課室，你終於明白沒有規則的恐怖。', reflection: '當每個人都只顧自己的「絕對自由」，結果是沒有人能擁有安全與自由。秩序一旦崩塌，所有人都會成為受害者。' },
+        { id: 8, category: '悲劇結局・法治紅線', badgeClass: 'bg-red-700 text-white', title: '跨越紅線・法網難逃', image: 'images/ending_8.jpg', story: '你誤以為「沒有校規」就等於「沒有後果」，從破壞公物、暴力打鬥到觸碰煙酒賭博與嚴重違規，一步步跨過了法律紅線。等待你的不再是校內的留堂或訓話，而是冰冷的調查室、案底與黯淡的前途。', reflection: '校規是保護青少年成長的安全緩衝區；一旦漠視底線踏入社會法網，為行為付出的代價將會影響一生。' }
       ];
 
       // =========================================================
-      // 3. GAME STATE
+      // 3. GAME STATE & STAGE ANIMATION ENTITIES
       // =========================================================
       const state = {
         playerName: '',
         gender: 'boy',
-        prep: {
-          wakeup: 'ontime',
-          uniform: 'neat',
-          coat: 'school',
-          hair: 'neat',
-          phone: 'locker'
-        },
-        // Simulation time in minutes from 00:00 (08:05 = 485, 15:55 = 955)
+        prep: { wakeup: 'ontime', uniform: 'neat', coat: 'school', hair: 'neat', phone: 'locker' },
         timeMin: 485,
         running: false,
         paused: false,
@@ -1388,25 +1115,26 @@
         actionCooldown: 0,
         lastTickMs: 0,
         npcTickerAcc: 0,
-        currentEnding: null
+        currentEnding: null,
+        // Live Manga Stage Particles & Speech Bubbles
+        particles: [],
+        stageBubble: null, // { npcId, text, ttl }
+        hitBoxes: [] // clickable NPC hitboxes on canvas
       };
 
       let rafId = null;
 
       // =========================================================
-      // 4. DOM HELPERS & UTILITIES
+      // 4. UTILITIES
       // =========================================================
       const $ = (id) => document.getElementById(id);
       const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
 
       function formatClock(totalMin) {
         const m = Math.floor(totalMin);
-        const hh = String(Math.floor(m / 60)).padStart(2, '0');
-        const mm = String(m % 60).padStart(2, '0');
-        return `${hh}:${mm}`;
+        return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
       }
 
-      // Exact grade table from 校規.pdf page 6
       function scoreToGrade(score) {
         if (score >= 95) return 'A+';
         if (score >= 90) return 'A';
@@ -1442,10 +1170,10 @@
         const layer = $('sfx-layer');
         if (!layer) return;
         const el = document.createElement('div');
-        el.className = `sfx-floating text-4xl sm:text-6xl font-black manga-title-shadow ${colorClass}`;
+        el.className = `sfx-floating text-4xl sm:text-6xl font-black manga-title-stroke ${colorClass}`;
         el.textContent = text;
         layer.appendChild(el);
-        setTimeout(() => el.remove(), 1200);
+        setTimeout(() => el.remove(), 1180);
       }
 
       function showToast(msg, tone = 'info') {
@@ -1458,24 +1186,21 @@
           warn: 'bg-amber-400 text-zinc-900'
         };
         const el = document.createElement('div');
-        el.className = `px-4 py-2.5 rounded-xl border-2 border-zinc-900 shadow-[3px_3px_0_#18181b] font-black text-xs sm:text-sm text-center anim-slide-up ${colors[tone] || colors.info}`;
+        el.className = `px-3.5 py-2 rounded border-2 border-zinc-900 shadow-[3px_3px_0_#18181b] font-black text-xs text-center anim-pop ${colors[tone] || colors.info}`;
         el.textContent = msg;
         box.appendChild(el);
         setTimeout(() => {
           el.style.opacity = '0';
-          el.style.transition = 'opacity 0.25s';
-          setTimeout(() => el.remove(), 260);
-        }, 2500);
+          el.style.transition = 'opacity 0.22s';
+          setTimeout(() => el.remove(), 230);
+        }, 2100);
       }
 
       function getUnlockedEndings() {
         try {
-          const raw = localStorage.getItem('wwr_unlocked_endings');
-          const arr = raw ? JSON.parse(raw) : [];
+          const arr = JSON.parse(localStorage.getItem('wwr_unlocked_endings') || '[]');
           return Array.isArray(arr) ? arr : [];
-        } catch (e) {
-          return [];
-        }
+        } catch (e) { return []; }
       }
 
       function saveUnlockedEnding(id) {
@@ -1490,122 +1215,353 @@
       }
 
       function updateGalleryCounters() {
-        const count = getUnlockedEndings().length;
-        document.querySelectorAll('.gallery-count').forEach((el) => {
-          el.textContent = String(count);
-        });
+        const c = getUnlockedEndings().length;
+        document.querySelectorAll('.gallery-count').forEach((el) => { el.textContent = String(c); });
       }
 
       // =========================================================
-      // 5. DYNAMIC SVG MANGA STUDENT AVATAR
+      // 5. LIVE JAPANESE MANGA CAMPUS STAGE CANVAS (TOP ~50% VIEW)
       // =========================================================
-      function renderStudentSVG(sizeClass = 'w-full h-full') {
-        const isGirl = state.gender === 'girl';
-        const hairColor = state.prep.hair === 'dyed' ? '#f59e0b' : '#1e293b';
-        const isCasual = state.prep.uniform === 'casual';
-        const isMessy = state.prep.uniform === 'messy';
-        const coat = state.prep.coat;
-        const hasAcc = state.prep.hair === 'dyed';
+      function resizeStageCanvas() {
+        const canvas = $('campus-stage-canvas');
+        const wrap = $('campus-stage-wrap');
+        if (!canvas || !wrap) return;
+        const rect = wrap.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+      }
 
-        let torsoColor = '#ffffff';
-        let outerPath = '';
-        if (isCasual) {
-          torsoColor = '#f97316';
-        } else if (coat === 'school') {
-          outerPath = `<path d="M52 122 L72 114 L85 148 L98 114 L118 122 L128 195 L42 195 Z" fill="#1e3a8a" stroke="#18181b" stroke-width="3"/>`;
-        } else if (coat === 'windbreaker') {
-          outerPath = `
-            <path d="M50 122 L72 114 L85 148 L98 114 L120 122 L130 195 L40 195 Z" fill="#dc2626" stroke="#18181b" stroke-width="3"/>
-            <path d="M46 155 L124 155 L127 173 L43 173 Z" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
-            <path d="M43 173 L127 173 L130 195 L40 195 Z" fill="#18181b"/>
-          `;
-        } else if (coat === 'trendy') {
-          outerPath = `<path d="M48 122 L72 114 L85 152 L98 114 L122 122 L132 195 L38 195 Z" fill="#27272a" stroke="#18181b" stroke-width="3"/>
-                       <path d="M70 116 L84 146 L76 149 L62 124 Z" fill="#52525b" stroke="#18181b" stroke-width="2"/>`;
+      function initStageParticles() {
+        state.particles = [];
+        for (let i = 0; i < 18; i++) {
+          state.particles.push({
+            x: Math.random(),
+            y: Math.random(),
+            vx: (Math.random() - 0.5) * 0.14,
+            vy: 0.04 + Math.random() * 0.09,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 3,
+            kind: i % 3 === 0 ? 'plane' : (i % 3 === 1 ? 'paper' : 'chalk')
+          });
+        }
+      }
+
+      function drawMangaCharacterSprite(ctx, cx, footY, targetH, opts) {
+        const img = charImages[opts.spriteKey];
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        ctx.save();
+        ctx.translate(cx, footY);
+
+        // Ground shadow ellipse
+        ctx.fillStyle = opts.isPlayer ? 'rgba(250, 204, 21, 0.42)' : 'rgba(0, 0, 0, 0.30)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, targetH * 0.22, targetH * 0.055, 0, 0, Math.PI * 2);
+        ctx.fill();
+        if (opts.isPlayer) {
+          ctx.strokeStyle = '#18181b';
+          ctx.lineWidth = 1.6 * dpr;
+          ctx.stroke();
         }
 
-        const tieSVG = !isCasual ? (
-          isMessy
-            ? `<path d="M81 124 L89 124 L93 162 L85 170 L77 162 Z" fill="#1d4ed8" stroke="#18181b" stroke-width="2" transform="rotate(8 85 130)"/>`
-            : `<path d="M81 118 L89 118 L92 162 L85 170 L78 162 Z" fill="#1e40af" stroke="#18181b" stroke-width="2"/>`
-        ) : `<path d="M70 120 Q85 136 100 120" fill="none" stroke="#18181b" stroke-width="2.5"/>`;
+        const bob = Math.sin(opts.phase || 0) * (2.6 * dpr);
+        const tilt = opts.chaotic ? Math.sin((opts.phase || 0) * 1.9) * 0.055 : 0;
 
-        const beltSVG = !isCasual && !isMessy
-          ? `<rect x="52" y="182" width="66" height="10" fill="#18181b"/><rect x="80" y="183" width="10" height="8" fill="#facc15" stroke="#18181b" stroke-width="1.5"/>`
-          : '';
+        if (img && img.complete && img.naturalWidth > 0) {
+          const aspect = img.naturalWidth / img.naturalHeight;
+          const drawH = targetH;
+          const drawW = drawH * aspect;
+          ctx.save();
+          ctx.translate(0, bob);
+          ctx.rotate(tilt);
+          if (opts.flipX) ctx.scale(-1, 1);
+          ctx.drawImage(img, -drawW / 2, -drawH, drawW, drawH);
+          ctx.restore();
+        }
 
-        const backHair = isGirl
-          ? `<path d="M44 62 Q40 126 52 138 L118 138 Q130 126 126 62 Z" fill="${hairColor}" stroke="#18181b" stroke-width="3"/>`
-          : '';
+        // Manga Nameplate Tag below feet
+        const label = opts.name || '';
+        const fontSize = Math.max(10, Math.round(11 * dpr));
+        ctx.font = `900 ${fontSize}px "Noto Sans TC", sans-serif`;
+        const tw = ctx.measureText(label).width + 12 * dpr;
+        const th = 18 * dpr;
+        ctx.fillStyle = opts.isPlayer ? '#facc15' : '#ffffff';
+        ctx.strokeStyle = '#18181b';
+        ctx.lineWidth = 2 * dpr;
+        ctx.beginPath();
+        ctx.roundRect(-tw / 2, 3 * dpr, tw, th, 4 * dpr);
+        ctx.fill();
+        ctx.stroke();
 
-        const earrings = hasAcc
-          ? `<circle cx="48" cy="84" r="4" fill="#facc15" stroke="#18181b" stroke-width="1.8"/><circle cx="122" cy="84" r="4" fill="#facc15" stroke="#18181b" stroke-width="1.8"/>`
-          : '';
+        ctx.fillStyle = '#18181b';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, 0, 3 * dpr + th / 2);
 
-        const mouth = state.health < 45
-          ? `<path d="M78 96 Q85 90 92 96" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>`
-          : `<path d="M76 92 Q85 101 94 92" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>`;
+        ctx.restore();
+      }
 
-        return `
-          <svg viewBox="0 0 170 205" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
-            ${backHair}
-            <!-- Neck -->
-            <rect x="76" y="100" width="18" height="22" fill="#fed7aa" stroke="#18181b" stroke-width="2.5"/>
-            <!-- Shirt / Hoodie Base -->
-            <path d="M52 122 Q85 108 118 122 L126 196 L44 196 Z" fill="${torsoColor}" stroke="#18181b" stroke-width="3"/>
-            ${outerPath}
-            <!-- Collar -->
-            ${!isCasual ? `<path d="M72 114 L85 128 L98 114" fill="#fff" stroke="#18181b" stroke-width="2.5"/>` : ''}
-            ${tieSVG}
-            ${!isCasual ? `<rect x="97" y="136" width="11" height="13" rx="2" fill="#facc15" stroke="#18181b" stroke-width="1.8"/>` : ''}
-            ${beltSVG}
-            <!-- Ears -->
-            <circle cx="51" cy="76" r="7" fill="#fed7aa" stroke="#18181b" stroke-width="2.5"/>
-            <circle cx="119" cy="76" r="7" fill="#fed7aa" stroke="#18181b" stroke-width="2.5"/>
-            ${earrings}
-            <!-- Face -->
-            <path d="M53 62 Q53 108 85 108 Q117 108 117 62 Q117 34 85 34 Q53 34 53 62 Z" fill="#ffedd5" stroke="#18181b" stroke-width="3"/>
-            <!-- Eyes -->
-            <ellipse cx="72" cy="74" rx="4.5" ry="6" fill="#18181b"/>
-            <ellipse cx="98" cy="74" rx="4.5" ry="6" fill="#18181b"/>
-            <circle cx="70.5" cy="71.5" r="1.8" fill="#fff"/>
-            <circle cx="96.5" cy="71.5" r="1.8" fill="#fff"/>
-            <!-- Blush -->
-            <ellipse cx="64" cy="83" rx="4.5" ry="2.2" fill="#fda4af" opacity="0.7"/>
-            <ellipse cx="106" cy="83" rx="4.5" ry="2.2" fill="#fda4af" opacity="0.7"/>
-            ${mouth}
-            <!-- Front Hair -->
-            <path d="M48 68 Q46 28 85 24 Q124 28 122 68 L114 54 L104 65 L94 49 L83 64 L72 50 L60 63 Z" fill="${hairColor}" stroke="#18181b" stroke-width="3" stroke-linejoin="round"/>
-          </svg>
-        `;
+      function drawMangaBubble(ctx, x, y, text) {
+        ctx.save();
+        ctx.font = '900 12px "Noto Sans TC", sans-serif';
+        const padX = 10;
+        const w = Math.min(200, ctx.measureText(text).width + padX * 2);
+        const h = 28;
+        const bx = Math.max(10, Math.min(ctx.canvas.width - w - 10, x - w / 2));
+        const by = Math.max(38, y - h - 10);
+
+        ctx.fillStyle = '#18181b';
+        ctx.beginPath();
+        ctx.roundRect(bx + 3, by + 3, w, h, 8);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#18181b';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, w, h, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Tail
+        ctx.beginPath();
+        ctx.moveTo(x - 5, by + h);
+        ctx.lineTo(x, by + h + 8);
+        ctx.lineTo(x + 6, by + h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#18181b';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, bx + w / 2, by + h / 2, w - 10);
+        ctx.restore();
+      }
+
+      function renderCampusStage(dtSec, nowMs) {
+        const canvas = $('campus-stage-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        if (W < 10 || H < 10) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. Draw Manga Location Background (cover fit)
+        const bgImg = locImages[state.location];
+        if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+          const ir = bgImg.naturalWidth / bgImg.naturalHeight;
+          const cr = W / H;
+          let dw = W, dh = H, dx = 0, dy = 0;
+          if (cr > ir) {
+            dh = W / ir;
+            dy = (H - dh) / 2;
+          } else {
+            dw = H * ir;
+            dx = (W - dw) / 2;
+          }
+          ctx.drawImage(bgImg, dx, dy, dw, dh);
+        } else {
+          ctx.fillStyle = '#dbeafe';
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // 2. Time-of-day atmospheric manga tint (Morning blue -> Afternoon golden sunset)
+        const dayProg = clamp(((state.timeMin - 485) / (955 - 485)) * 100, 0, 100) / 100;
+        if (dayProg > 0.65) {
+          const alpha = (dayProg - 0.65) * 0.55;
+          ctx.fillStyle = `rgba(234, 88, 12, ${alpha.toFixed(2)})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // 3. Chaos Visual Overlay (based on Campus Order!)
+        const chaosLevel = clamp(100 - state.order, 0, 100) / 100; // 0 = peaceful, 1 = total anarchy
+        if (chaosLevel > 0.25) {
+          // Subtle crimson tension wash
+          ctx.fillStyle = `rgba(220, 38, 38, ${(chaosLevel * 0.22).toFixed(2)})`;
+          ctx.fillRect(0, 0, W, H);
+
+          // Manga radial speedlines around edges!
+          ctx.save();
+          ctx.translate(W / 2, H / 2);
+          const lineCount = Math.floor(18 + chaosLevel * 30);
+          ctx.strokeStyle = chaosLevel > 0.6 ? 'rgba(239, 68, 68, 0.45)' : 'rgba(24, 24, 27, 0.28)';
+          ctx.lineWidth = 2 * dpr;
+          const maxR = Math.hypot(W, H) * 0.6;
+          const innerR = Math.min(W, H) * (0.42 - chaosLevel * 0.12);
+          for (let i = 0; i < lineCount; i++) {
+            const ang = (i / lineCount) * Math.PI * 2 + Math.sin(nowMs * 0.002 + i) * 0.02;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(ang) * innerR, Math.sin(ang) * innerR);
+            ctx.lineTo(Math.cos(ang) * maxR, Math.sin(ang) * maxR);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 4. Flying Paper Airplanes / Worksheets / Chalk Dust when Order drops
+        const activeParticles = state.order >= 72 ? 3 : (state.order >= 40 ? 10 : 18);
+        for (let i = 0; i < activeParticles; i++) {
+          const p = state.particles[i];
+          if (!p) continue;
+          if (!state.paused && !state.modalPaused) {
+            p.x += p.vx * dtSec * (1 + chaosLevel * 2.2);
+            p.y += p.vy * dtSec * (1 + chaosLevel * 1.6);
+            p.rot += p.vrot * dtSec;
+            if (p.y > 1.08) { p.y = -0.06; p.x = Math.random(); }
+            if (p.x < -0.06) p.x = 1.06;
+            if (p.x > 1.06) p.x = -0.06;
+          }
+          ctx.save();
+          ctx.translate(p.x * W, p.y * H);
+          ctx.rotate(p.rot);
+          if (state.order >= 72) {
+            // Peaceful sparkles
+            ctx.fillStyle = 'rgba(254, 240, 138, 0.85)';
+            ctx.beginPath();
+            ctx.arc(0, 0, 3.5 * dpr, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.kind === 'plane') {
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#18181b';
+            ctx.lineWidth = 1.5 * dpr;
+            ctx.beginPath();
+            ctx.moveTo(10 * dpr, 0);
+            ctx.lineTo(-8 * dpr, -6 * dpr);
+            ctx.lineTo(-4 * dpr, 0);
+            ctx.lineTo(-8 * dpr, 6 * dpr);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = p.kind === 'chalk' ? 'rgba(255,255,255,0.75)' : '#fef9c3';
+            ctx.strokeStyle = '#18181b';
+            ctx.lineWidth = 1.2 * dpr;
+            ctx.fillRect(-6 * dpr, -4 * dpr, 12 * dpr, 8 * dpr);
+            ctx.strokeRect(-6 * dpr, -4 * dpr, 12 * dpr, 8 * dpr);
+          }
+          ctx.restore();
+        }
+
+        // 5. Draw Animated Full-Color Japanese Manga Player & Nearby NPC Classmates
+        const floorY = H * 0.84;
+        const npcHeight = Math.min(H * 0.58, 178 * dpr);
+        const playerHeight = Math.min(H * 0.64, 198 * dpr);
+        const hereNPCs = state.npcs.filter((n) => n.location === state.location).slice(0, 4);
+        state.hitBoxes = [];
+
+        // Spread NPCs cleanly on left & right sides so player stands heroically in front-center
+        const slots = [0.16, 0.34, 0.68, 0.85];
+        hereNPCs.forEach((npc, idx) => {
+          const slotX = W * (slots[idx] || 0.2);
+          const wander = Math.sin(nowMs * 0.0012 + npc.id * 1.7) * (12 * dpr);
+          const cx = slotX + wander;
+          const cy = floorY - (idx % 2 === 0 ? 10 * dpr : 3 * dpr);
+          const isChaotic = state.order < 45 && (npc.arch === 'rebel' || npc.arch === 'prankster');
+
+          drawMangaCharacterSprite(ctx, cx, cy, npcHeight, {
+            name: npc.name,
+            spriteKey: getNpcSpriteKey(npc),
+            phase: nowMs * 0.0045 + npc.id,
+            chaotic: isChaotic,
+            flipX: idx >= 2
+          });
+
+          const hitW = npcHeight * 0.52;
+          state.hitBoxes.push({
+            npc,
+            x: cx - hitW / 2,
+            y: cy - npcHeight,
+            w: hitW,
+            h: npcHeight + 22 * dpr
+          });
+
+          // Show speech bubble if this NPC is speaking
+          if (state.stageBubble && state.stageBubble.npcId === npc.id) {
+            drawMangaBubble(ctx, cx, cy - npcHeight + 12 * dpr, state.stageBubble.text);
+          }
+        });
+
+        // Draw Player prominently at front-center
+        drawMangaCharacterSprite(ctx, W * 0.5, floorY + 6 * dpr, playerHeight, {
+          name: `★ ${state.playerName}`,
+          spriteKey: getPlayerSpriteKey(),
+          isPlayer: true,
+          phase: nowMs * 0.0038,
+          chaotic: state.order < 30
+        });
+
+        // Decrement speech bubble timer
+        if (state.stageBubble && !state.paused && !state.modalPaused) {
+          state.stageBubble.ttl -= dtSec;
+          if (state.stageBubble.ttl <= 0) state.stageBubble = null;
+        }
       }
 
       // =========================================================
-      // 6. MORNING PREP LOGIC
+      // 6. SVG AVATAR FOR MORNING PREP & STATS DRAWER
+      // =========================================================
+      function renderStudentSVG(sizeClass = 'w-full h-full') {
+        const src = CHAR_SPRITE_PATHS[getPlayerSpriteKey()];
+        return `<img src="${src}" alt="主角日漫立繪" class="${sizeClass} object-contain object-bottom drop-shadow-[2px_2px_0_rgba(24,24,27,0.35)]" />`;
+      }
+
+      // =========================================================
+      // 7. MORNING PREP & INITIALIZATION
       // =========================================================
       function updateMorningPreview() {
-        $('morning-avatar-box').innerHTML = renderStudentSVG('w-full h-full');
-        $('morning-preview-name').textContent = state.playerName || '學生';
+        const avatarBox = $('morning-avatar-box');
+        const key = getPlayerSpriteKey();
+        const isDyed = state.prep.hair === 'dyed';
+        const isPhoneOpen = state.prep.phone === 'pocket';
 
-        const violations = [];
-        if (state.prep.wakeup !== 'ontime') violations.push('遲到');
-        if (state.prep.uniform !== 'neat') violations.push('校服不整');
-        if (state.prep.coat === 'trendy') violations.push('非指定外套');
-        if (state.prep.hair === 'dyed') violations.push('染髮/飾物');
-        if (state.prep.phone === 'pocket') violations.push('未鎖手機');
+        avatarBox.innerHTML = `<img src="${CHAR_SPRITE_PATHS[key]}" alt="主角日漫造型" class="h-full max-h-full w-auto object-contain object-bottom drop-shadow-[3px_3px_0_rgba(24,24,27,0.35)] anim-pop" />`;
+
+        $('morning-preview-name').textContent = `${state.playerName || '主角'}・即時造型`;
+
+        // Dynamic outfit caption badge
+        const uMap = { neat: '整齊校服', messy: '不束衫鬆領呔', casual: '便服衛衣波鞋' };
+        const cMap = { school: '深藍校冷', windbreaker: '紅白黑校隊風褸', trendy: '潮牌皮褸' };
+        $('morning-outfit-label').textContent = state.prep.uniform === 'casual'
+          ? `👕 ${uMap.casual}`
+          : `👕 ${uMap[state.prep.uniform]} ＋ ${cMap[state.prep.coat]}`;
+
+        // Live manga accessory callout stickers (Hair/Accessories + Phone state!)
+        const fx = [];
+        if (isDyed) {
+          fx.push('<span class="px-2 py-0.5 bg-amber-300 text-zinc-900 font-black text-[10px] sm:text-xs border-2 border-zinc-900 rounded shadow-[2px_2px_0_#18181b]">✨ 染金髮＋耳環頸鍊</span>');
+        } else {
+          fx.push('<span class="px-2 py-0.5 bg-white text-zinc-800 font-black text-[10px] sm:text-xs border-2 border-zinc-900 rounded shadow-[2px_2px_0_#18181b]">💇 整齊黑髮</span>');
+        }
+        if (isPhoneOpen) {
+          fx.push('<span class="px-2 py-0.5 bg-rose-500 text-white font-black text-[10px] sm:text-xs border-2 border-zinc-900 rounded shadow-[2px_2px_0_#18181b]">📱 手機開機中！叮咚！</span>');
+        } else {
+          fx.push('<span class="px-2 py-0.5 bg-emerald-200 text-zinc-900 font-black text-[10px] sm:text-xs border-2 border-zinc-900 rounded shadow-[2px_2px_0_#18181b]">🔒 手機已鎖櫃</span>');
+        }
+        $('morning-fx-badges').innerHTML = fx.join('');
+
+        const v = [];
+        if (state.prep.wakeup !== 'ontime') v.push('遲到');
+        if (state.prep.uniform !== 'neat') v.push('校服不整');
+        if (state.prep.coat === 'trendy') v.push('非指定外套');
+        if (isDyed) v.push('染髮/飾物');
+        if (isPhoneOpen) v.push('未鎖手機');
 
         const badge = $('morning-compliance-badge');
-        if (violations.length === 0) {
-          badge.className = 'mt-1.5 text-xs font-black px-3 py-1 rounded-full border-2 border-zinc-900 bg-emerald-300 text-zinc-900';
-          badge.textContent = '✅ 完全符合冬季校服與準時守則';
+        if (v.length === 0) {
+          badge.className = 'text-[10px] sm:text-xs font-black px-2 py-0.5 rounded border-2 border-zinc-900 bg-emerald-300 text-zinc-900 truncate max-w-[65%]';
+          badge.textContent = '✅ 完全符合校服守則';
         } else {
-          badge.className = 'mt-1.5 text-xs font-black px-3 py-1 rounded-full border-2 border-zinc-900 bg-rose-400 text-white';
-          badge.textContent = `⚠️ 觸犯 ${violations.length} 項守則：${violations.join('、')}`;
+          badge.className = 'text-[10px] sm:text-xs font-black px-2 py-0.5 rounded border-2 border-zinc-900 bg-rose-500 text-white truncate max-w-[65%]';
+          badge.textContent = `⚠️ 違規 ${v.length} 項：${v.join('、')}`;
         }
       }
 
       function applyMorningChoices() {
-        // Reset core stats
         state.diligence = 75;
         state.conduct = 75;
         state.health = 80;
@@ -1624,83 +1580,75 @@
         state.paused = false;
         state.modalPaused = false;
         state.speed = 1;
+        state.stageBubble = null;
 
-        // Wakeup
         if (state.prep.wakeup === 'ontime') {
-          state.timeMin = 485; // 08:05
+          state.timeMin = 485;
           state.diligence += 4;
           state.conduct += 3;
           state.goodCount++;
-          state.ruleLog.push({ type: 'good', rule: '（甲）準時於冬令 08:05 前回校', detail: '早起精神奕奕，準時抵達校門。' });
+          state.ruleLog.push({ type: 'good', rule: '（甲）準時於冬令 08:05 前回校', detail: '早起準時抵達校門。' });
         } else if (state.prep.wakeup === 'late') {
-          state.timeMin = 505; // 08:25
+          state.timeMin = 505;
           state.health += 4;
           state.diligence -= 5;
           state.conduct -= 4;
           state.order -= 2;
           state.badCount++;
-          state.ruleLog.push({ type: 'bad', rule: '（甲）遲到守則（冬令 08:05 後回校）', detail: '賴床至 08:25 才到校（正常校規須當日午間留堂及登記）。' });
+          state.ruleLog.push({ type: 'bad', rule: '（甲）遲到守則（08:05 後回校）', detail: '賴床至 08:25 才到校（正常校規須午間留堂）。' });
         } else {
-          state.timeMin = 532; // 08:52 (severely late > 8:45, misses assembly!)
+          state.timeMin = 532;
           state.health += 6;
           state.diligence -= 10;
           state.conduct -= 9;
           state.order -= 4;
           state.severeCount++;
-          state.triggeredEvents.add('ev_assembly'); // Missed assembly!
-          state.ruleLog.push({ type: 'severe', rule: '（甲）嚴重遲到（逾 08:45am）', detail: '嚴重遲到並錯過早會（正常校規扣 3 分勤學分並須面見訓導主任）。' });
+          state.triggeredEvents.add('ev_assembly');
+          state.ruleLog.push({ type: 'severe', rule: '（甲）嚴重遲到（逾 08:45am）', detail: '嚴重遲到錯過早會（正常校規扣 3 分勤學分並見訓導主任）。' });
         }
 
-        // Uniform
         if (state.prep.uniform === 'neat') {
           state.conduct += 4;
           state.goodCount++;
-          state.ruleLog.push({ type: 'good', rule: '（乙）冬季校服整齊（束衫露皮帶、校呔、校徽）', detail: '儀容端莊得體。' });
+          state.ruleLog.push({ type: 'good', rule: '（乙）冬季校服整齊', detail: '白恤衫束褲露皮帶、校呔整齊。' });
         } else if (state.prep.uniform === 'messy') {
           state.conduct -= 5;
           state.order -= 2;
           state.badCount++;
-          state.ruleLog.push({ type: 'bad', rule: '（乙）校服守則：白襯衣須納入褲檔露皮帶', detail: '不束衫鬆領呔，令身邊同學也開始效仿。' });
+          state.ruleLog.push({ type: 'bad', rule: '（乙）白襯衣須納入褲檔露皮帶', detail: '不束衫鬆領呔。' });
         } else {
           state.conduct -= 10;
           state.reputation += 2;
           state.order -= 5;
           state.severeCount++;
-          state.ruleLog.push({ type: 'severe', rule: '（乙）上課日必須穿著整齊清潔校服', detail: '直接穿便服回校，校園儀容風氣頓時鬆散。' });
+          state.ruleLog.push({ type: 'severe', rule: '（乙）上課日必須穿著整齊校服', detail: '穿便服衛衣回校，引發班級跟風。' });
         }
 
-        // Coat
         if (state.prep.coat === 'trendy') {
           state.conduct -= 5;
           state.order -= 2;
           state.badCount++;
-          state.ruleLog.push({ type: 'bad', rule: '（乙）只可穿著學校指定款式外套', detail: '穿著非指定潮牌外套回校。' });
-        } else {
-          state.goodCount++;
-        }
+          state.ruleLog.push({ type: 'bad', rule: '（乙）只可穿學校指定外套', detail: '穿潮牌皮褸回校。' });
+        } else state.goodCount++;
 
-        // Hair
         if (state.prep.hair === 'dyed') {
           state.conduct -= 7;
           state.order -= 3;
           state.badCount++;
-          state.ruleLog.push({ type: 'bad', rule: '（乙）禁止染髮及佩戴未經批准飾物', detail: '染髮及佩戴耳環頸鍊回校。' });
-        } else {
-          state.goodCount++;
-        }
+          state.ruleLog.push({ type: 'bad', rule: '（乙）禁止染髮及佩戴飾物', detail: '染金髮及戴耳環頸鍊。' });
+        } else state.goodCount++;
 
-        // Phone
         if (state.prep.phone === 'locker') {
           state.conduct += 3;
           state.diligence += 3;
           state.goodCount++;
-          state.ruleLog.push({ type: 'good', rule: '（戊）入校前關機並鎖於手機櫃內', detail: '主動將手機鎖好，免受上課分心干擾。' });
+          state.ruleLog.push({ type: 'good', rule: '（戊）入校前關機鎖手機櫃', detail: '主動鎖好手機免受干擾。' });
         } else {
           state.conduct -= 6;
           state.diligence -= 3;
           state.order -= 3;
           state.badCount++;
-          state.ruleLog.push({ type: 'bad', rule: '（戊）未經許可不可在校內開啟手機', detail: '偷帶開機手機入校，隨時受訊息與遊戲誘惑。' });
+          state.ruleLog.push({ type: 'bad', rule: '（戊）未經許可不可在校內開手機', detail: '偷帶開機手機入校。' });
         }
 
         clampAllStats();
@@ -1715,7 +1663,7 @@
       }
 
       // =========================================================
-      // 7. 34 SMART NPC SIMULATION
+      // 8. 34 SMART NPCS & LIVE FEED
       // =========================================================
       function initNPCs() {
         const locIds = LOCATIONS.map((l) => l.id);
@@ -1728,8 +1676,9 @@
       }
 
       function pushClassFeed(text, tone = 'normal') {
-        const feed = $('class-feed');
-        if (!feed) return;
+        const plain = text.replace(/<[^>]+>/g, '');
+        $('stage-live-ticker').textContent = `[${formatClock(state.timeMin)}] ${plain}`;
+
         const badgeStyle = {
           normal: 'bg-zinc-100 border-zinc-300',
           good: 'bg-emerald-50 border-emerald-400 text-emerald-900',
@@ -1737,33 +1686,34 @@
           system: 'bg-yellow-100 border-zinc-900 font-black'
         }[tone] || 'bg-zinc-100 border-zinc-300';
 
-        const row = document.createElement('div');
-        row.className = `px-2.5 py-1.5 rounded-lg border ${badgeStyle} leading-snug`;
-        row.innerHTML = `<span class="font-mono font-bold text-[10px] mr-1 opacity-70">[${formatClock(state.timeMin)}]</span>${text}`;
-        feed.prepend(row);
-        while (feed.children.length > 26) {
-          feed.lastChild.remove();
-        }
+        ['class-feed-mobile', 'class-feed-desktop'].forEach((fid) => {
+          const feed = $(fid);
+          if (!feed) return;
+          const row = document.createElement('div');
+          row.className = `px-2 py-1.5 rounded border ${badgeStyle} leading-snug`;
+          row.innerHTML = `<span class="font-mono font-bold text-[10px] mr-1 opacity-70">[${formatClock(state.timeMin)}]</span>${text}`;
+          feed.prepend(row);
+          while (feed.children.length > 24) feed.lastChild.remove();
+        });
       }
 
       function pushPlayerLog(text) {
         const log = $('player-log');
-        if (!log) return;
-        const row = document.createElement('div');
-        row.textContent = `・[${formatClock(state.timeMin)}] ${text}`;
-        log.prepend(row);
-        while (log.children.length > 18) {
-          log.lastChild.remove();
+        if (log) {
+          const row = document.createElement('div');
+          row.textContent = `・[${formatClock(state.timeMin)}] ${text}`;
+          log.prepend(row);
+          while (log.children.length > 14) log.lastChild.remove();
         }
-        $('rule-record-summary').textContent = `合規 ${state.goodCount} ｜ 違規 ${state.badCount + state.severeCount}`;
+        const summary = `合規 ${state.goodCount} ｜ 違規 ${state.badCount + state.severeCount}`;
+        $('rule-record-summary').textContent = summary;
+        $('rule-record-summary-mobile').textContent = summary;
       }
 
       function simulateNPCTick() {
-        // Move 2-3 NPCs and emit 1 live activity event reacting to current Campus Order
         for (let i = 0; i < 3; i++) {
           const npc = state.npcs[Math.floor(Math.random() * state.npcs.length)];
-          const loc = LOCATIONS[Math.floor(Math.random() * LOCATIONS.length)];
-          npc.location = loc.id;
+          npc.location = LOCATIONS[Math.floor(Math.random() * LOCATIONS.length)].id;
         }
 
         const actor = state.npcs[Math.floor(Math.random() * state.npcs.length)];
@@ -1772,88 +1722,71 @@
 
         if (actor.arch === 'leader' || actor.arch === 'helper') {
           const msgs = [
-            `<b>${actor.name}</b> 在${locObj.name}主動整理枱椅並呼籲大家冷靜。`,
-            `<b>${actor.name}</b> 在${locObj.name}幫同學解題，堅持專心學習。`,
-            `<b>${actor.name}</b> 提醒大家即使無校規也要顧及安全！`
+            `<b>${actor.name}</b> 在${locObj.name}呼籲大家冷靜守序。`,
+            `<b>${actor.name}</b> 在${locObj.name}主動幫同學解題！`
           ];
           pushClassFeed(msgs[Math.floor(Math.random() * msgs.length)], 'good');
           state.order = clamp(state.order + 0.5, 0, 100);
         } else if (actor.arch === 'rebel' || actor.arch === 'prankster' || (actor.arch === 'follower' && chaosHigh)) {
           const msgs = [
-            `<b>${actor.name}</b> 見無人阻止，在${locObj.name}開大聲公播音樂！`,
-            `<b>${actor.name}</b> 在${locObj.name}與人互相掟紙團，笑聲蓋過鐘聲！`,
-            `<b>${actor.name}</b> 趁亂在${locObj.name}違規用手機打機並四處炫耀。`,
-            `<b>${actor.name}</b> 吐槽：「今日無校規，邊個仲守規矩啊！」`
+            `<b>${actor.name}</b> 在${locObj.name}開大聲公播歌起哄！`,
+            `<b>${actor.name}</b> 在${locObj.name}掟紙飛機搞亂現場！`,
+            `<b>${actor.name}</b> 喊道：「今日冇校規，邊個仲守規矩！」`
           ];
           pushClassFeed(msgs[Math.floor(Math.random() * msgs.length)], 'bad');
           state.order = clamp(state.order - (chaosHigh ? 1.4 : 0.8), 0, 100);
         } else {
-          pushClassFeed(`<b>${actor.name}</b> 正在${locObj.name}觀察周圍同學的反應。`, 'normal');
+          pushClassFeed(`<b>${actor.name}</b> 正在${locObj.name}張望四周狀況。`, 'normal');
+        }
+
+        // Pop an in-scene manga speech bubble for a classmate in the player's current room!
+        const here = state.npcs.filter((n) => n.location === state.location);
+        if (here.length > 0) {
+          const speaker = here[Math.floor(Math.random() * here.length)];
+          const isBad = speaker.arch === 'rebel' || speaker.arch === 'prankster';
+          const lines = isBad
+            ? ['冇校規真係爽！', '一齊玩手機啦！', '邊個理老師呀！', '好悶呀出去玩！']
+            : (state.order < 50
+              ? ['好嘈呀點溫書…', '秩序越嚟越亂！', '快啲制止佢哋啦！']
+              : ['專心上堂先！', '今日要靠自律！', '一齊守住秩序！']);
+          state.stageBubble = {
+            npcId: speaker.id,
+            text: lines[Math.floor(Math.random() * lines.length)],
+            ttl: 3.0
+          };
         }
 
         renderCampusMap();
         renderNearbyNPCs();
       }
 
-      // Direct Player <-> NPC Interaction
       function interactWithNPC(npc) {
         if (state.paused || state.modalPaused) return;
         playSound('click');
         const info = ARCHETYPE_INFO[npc.arch];
-        const isTroublemaker = npc.arch === 'rebel' || npc.arch === 'prankster';
+        const isBad = npc.arch === 'rebel' || npc.arch === 'prankster';
 
         openEventModal({
           tag: `同學互動・${info.badge}`,
           icon: info.emoji,
-          title: `你遇見了同班同學「${npc.name}」`,
-          desc: isTroublemaker
-            ? `${npc.name} 正一臉興奮地看著你：「${state.playerName}！今日全校冇校規，不如一齊去搞啲大龍鳳、戲弄下隔離班？」`
-            : `${npc.name} 略帶擔憂地說：「${state.playerName}，現在校園秩序剩返 ${state.order}%，你覺得我哋應該點做好？」`,
-          ruleHint: '與同學的日常互動會直接影響你的名聲、品行與全班風氣！',
-          choices: isTroublemaker ? [
-            {
-              text: `勸告 ${npc.name} 冷靜：「冇校規唔代表可以傷害人！」`,
-              tag: '正面勸導',
-              type: 'good',
-              sfx: '正氣！',
-              rule: '（丁）互愛提醒，拒絕參與擾亂秩序',
-              effects: { conduct: 5, reputation: 5, order: 5 },
-              log: `你勸住了 ${npc.name} 的惡作劇念頭，令周圍氣氛緩和。`
-            },
-            {
-              text: `附和 ${npc.name} 一起四處起哄捉弄同學`,
-              tag: '跟風搗蛋',
-              type: 'bad',
-              sfx: '搞事！',
-              rule: '（丁）戲弄同學；（庚）破壞秩序',
-              effects: { conduct: -8, reputation: -6, order: -7 },
-              log: `你與 ${npc.name} 聯手起哄，引發更多同學跟風失控！`
-            }
+          portrait: CHAR_SPRITE_PATHS[getNpcSpriteKey(npc)],
+          title: `你點擊了同班同學「${npc.name}」`,
+          desc: isBad
+            ? `${npc.name} 一臉興奮：「${state.playerName}！今日冇校規，不如一齊去搞啲大龍鳳、戲弄下隔離班？」`
+            : `${npc.name} 憂心地說：「${state.playerName}，校園秩序只剩 ${state.order}% 了，我哋要點做好？」`,
+          ruleHint: '與同學互動會直接影響你的名聲、品行與現場秩序度！',
+          choices: isBad ? [
+            { text: `勸告 ${npc.name}：「冇校規唔代表可以傷害人！」`, tag: '正面勸導', type: 'good', sfx: '正氣！', rule: '（丁）互愛提醒，拒絕擾亂秩序', effects: { conduct: 5, reputation: 5, order: 5 }, log: `你勸住了 ${npc.name} 的惡作劇念頭。` },
+            { text: `附和 ${npc.name} 一起起哄戲弄同學`, tag: '跟風搗蛋', type: 'bad', sfx: '搞事！', rule: '（丁）戲弄同學；（庚）破壞秩序', effects: { conduct: -8, reputation: -6, order: -7 }, log: `你與 ${npc.name} 聯手起哄引發混亂！` }
           ] : [
-            {
-              text: `與 ${npc.name} 擊掌合作，互相督促溫習與守秩序`,
-              tag: '攜手共勉',
-              type: 'good',
-              sfx: '拍檔！',
-              rule: '（丁）同學互愛互助，共建良好學習環境',
-              effects: { diligence: 4, conduct: 4, reputation: 6, order: 4, service: 5 },
-              log: `你與 ${npc.name} 組成自律小隊，彼此鼓勵專心度過今天。`
-            },
-            {
-              text: `趁機戲弄 ${npc.name} 太死板、搶走他的筆記開玩笑`,
-              tag: '戲弄同學',
-              type: 'bad',
-              sfx: '過分！',
-              rule: '（丁）禁止欺負、戲弄及嘲笑同學',
-              effects: { conduct: -8, reputation: -9, order: -4 },
-              log: `你嘲笑並戲弄了 ${npc.name}，令對方非常失望。`
-            }
+            { text: `與 ${npc.name} 擊掌合作，互相督促守秩序`, tag: '攜手共勉', type: 'good', sfx: '拍檔！', rule: '（丁）同學互愛互助，共建秩序', effects: { diligence: 4, conduct: 4, reputation: 6, order: 4, service: 5 }, log: `你與 ${npc.name} 組成自律小隊互相督促。` },
+            { text: `嘲笑 ${npc.name} 太死板並搶走他的筆記`, tag: '戲弄同學', type: 'bad', sfx: '過分！', rule: '（丁）禁止欺負、戲弄及嘲笑同學', effects: { conduct: -8, reputation: -9, order: -4 }, log: `你戲弄了 ${npc.name}，令對方非常失望。` }
           ]
         });
       }
 
       // =========================================================
-      // 8. CHAOS BACKLASH SYSTEM (EXPERIENCING THE COST OF ANARCHY)
+      // 9. CHAOS BACKLASH EVENTS
       // =========================================================
       function checkChaosBacklash() {
         if (state.modalPaused) return;
@@ -1863,28 +1796,12 @@
           openEventModal({
             tag: '⚠️ 失序反噬・第 1 階段',
             icon: '📣',
-            title: '校園秩序跌破 62%：課室嘈雜到完全聽不到書！',
-            desc: '因為越來越多同學上堂打機、大聲傾計和亂行，老師根本無法正常授課。你想專心看書卻被紙飛機和噪音不斷打斷！',
-            ruleHint: '無校規代價體驗：當他人漠視上課守則，所有人的受教權都會即時受損。',
+            title: '秩序跌破 62%：全場嘈雜到完全聽不到書！',
+            desc: '越來越多同學打機、起哄和掟紙飛機，老師根本無法授課，連你想專心學習也被嚴重打斷！',
+            ruleHint: '無校規代價：當他人漠視上課守則，所有人的受教權都會受損。',
             choices: [
-              {
-                text: '戴上耳塞勉強自修，並呼籲鄰座安靜',
-                tag: '咬牙堅持',
-                type: 'good',
-                sfx: '堅持！',
-                rule: '逆境中維護學習秩序',
-                effects: { diligence: -3, conduct: 5, order: 5 },
-                log: '雖然學習進度受混亂影響，但你仍努力穩住身邊同學。'
-              },
-              {
-                text: '「既然冇人聽書，我仲溫嚟做咩！」乾脆放棄聽課',
-                tag: '被同化',
-                type: 'bad',
-                sfx: '放棄…',
-                rule: '隨波逐流放棄學習',
-                effects: { diligence: -8, conduct: -4, order: -5 },
-                log: '你被混亂風氣同化，白白浪費了整節課堂時間。'
-              }
+              { text: '咬牙堅持自修，呼籲鄰座安靜', tag: '逆境自律', type: 'good', sfx: '堅持！', rule: '逆境中維護學習秩序', effects: { diligence: -3, conduct: 5, order: 5 }, log: '你在噪音中堅持學習並勸導身邊同學。' },
+              { text: '「反正冇人聽書！」乾脆放棄聽課', tag: '被同化', type: 'bad', sfx: '放棄…', rule: '隨波逐流放棄學習', effects: { diligence: -8, conduct: -4, order: -5 }, log: '你被混亂同化，浪費了寶貴課堂。' }
             ]
           });
         } else if (state.order <= 38 && state.backlashTier < 2) {
@@ -1893,28 +1810,12 @@
           openEventModal({
             tag: '🚨 失序反噬・第 2 階段',
             icon: '⚽',
-            title: '校園秩序跌破 38%：飛來橫禍撞傷了你！',
-            desc: '走廊有人狂奔追逐，操場又有人違規大腳踢波！一記猛射的足球與飛出的粉刷迎面撞中你的肩膀，痛得你跌坐地上，旁邊卻沒人停下來道歉！',
-            ruleHint: '無校規代價體驗：缺乏安全守則時，沒有人能獨善其身。',
+            title: '秩序跌破 38%：飛來橫禍撞傷了你！',
+            desc: '走廊狂奔追逐、操場違規踢波！一記猛射足球迎面撞中你的肩膀，痛得你跌坐地上，旁邊卻無人停下道歉！',
+            ruleHint: '無校規代價：缺乏安全守則時，沒有人能獨善其身。',
             choices: [
-              {
-                text: '忍痛去醫療室包紮，深刻體會安全守則的重要',
-                tag: '受傷反思',
-                type: 'good',
-                sfx: '好痛！',
-                rule: '反思校舍安全守則的重要性',
-                effects: { health: -14, conduct: 4, order: 4 },
-                log: '你在無秩序的校園意外受傷（健康 -14），切身感受到安全守則的價值。'
-              },
-              {
-                text: '氣極敗壞，撿起球狠狠砸回去報復！',
-                tag: '以暴易暴',
-                type: 'severe',
-                sfx: '暴走！',
-                rule: '（庚）以暴力報復令混亂全面升級',
-                effects: { health: -16, conduct: -14, reputation: -8, order: -12 },
-                log: '你憤怒報復引發更大衝突，全校陷入失控邊緣！'
-              }
+              { text: '忍痛去包紮，深刻體會安全守則的重要', tag: '受傷反思', type: 'good', sfx: '好痛！', rule: '反思安全守則的重要', effects: { health: -14, conduct: 4, order: 4 }, log: '你在混亂校園意外受傷（健康 -14）。' },
+              { text: '氣極敗壞，撿起球狠狠砸回去報復！', tag: '以暴易暴', type: 'severe', sfx: '暴走！', rule: '（庚）暴力報復令混亂升級', effects: { health: -16, conduct: -14, reputation: -8, order: -12 }, log: '你憤怒報復引發更大衝突！' }
             ]
           });
         } else if (state.order <= 18 && state.backlashTier < 3) {
@@ -1923,35 +1824,19 @@
           openEventModal({
             tag: '💥 失序反噬・全面崩潰',
             icon: '🏚️',
-            title: '校園秩序崩潰（低於 18%）：財物失竊與全面混亂！',
-            desc: '課室門窗大開、桌椅翻倒，你的書包在混亂中被人翻亂，銀包與筆記不翼而飛！四周充滿爭吵與恐慌，原本看似「自由」的無校規世界，此刻令人只想逃離。',
+            title: '校園秩序崩潰（低於 18%）：財物失竊！',
+            desc: '桌椅翻倒、走廊失控，你的書包在混亂中被人翻亂，銀包與筆記不翼而飛！原本看似自由的世界令人只想逃離。',
             ruleHint: '無校規終極反思：當規則徹底瓦解，弱肉強食取代了安全與信任。',
             choices: [
-              {
-                text: '冷靜協助老師點算同學安全，期盼恢復秩序',
-                tag: '亡羊補牢',
-                type: 'good',
-                sfx: '醒悟！',
-                rule: '危機中展現公民責任感',
-                effects: { health: -10, diligence: -6, conduct: 6, order: 8 },
-                log: '你在失控的校園中親歷財物失竊，更加確信法治與校規不可或缺。'
-              },
-              {
-                text: '絕望透頂，任由一切繼續失控下去',
-                tag: '徹底沉淪',
-                type: 'severe',
-                sfx: '崩潰…',
-                rule: '秩序全面崩壞',
-                effects: { health: -12, diligence: -8, conduct: -8, order: -6 },
-                log: '你在徹底失控的校園中感到無力與恐懼。'
-              }
+              { text: '冷靜協助老師點算同學安全，期盼恢復秩序', tag: '亡羊補牢', type: 'good', sfx: '醒悟！', rule: '危機中展現公民責任感', effects: { health: -10, diligence: -6, conduct: 6, order: 8 }, log: '你親歷財物失竊，深切體會法治不可或缺。' },
+              { text: '絕望透頂，任由一切繼續失控', tag: '徹底沉淪', type: 'severe', sfx: '崩潰…', rule: '秩序全面崩壞', effects: { health: -12, diligence: -8, conduct: -8, order: -6 }, log: '你在徹底失控的校園中感到無力與恐懼。' }
             ]
           });
         }
       }
 
       // =========================================================
-      // 9. UI RENDERING (HUD, MAP, ACTIONS, MODAL)
+      // 10. UI RENDERING (HUD, MAP, ACTIONS, NEARBY NPCS)
       // =========================================================
       function getCurrentPeriod() {
         for (let i = TIMETABLE.length - 1; i >= 0; i--) {
@@ -1962,118 +1847,125 @@
 
       function renderHUD() {
         $('hud-clock').textContent = formatClock(state.timeMin);
-        const p = getCurrentPeriod();
-        $('hud-period').textContent = p.name;
-        $('hud-period-sub').textContent = p.sub;
+        $('hud-period').textContent = getCurrentPeriod().name;
 
         const pct = clamp(((state.timeMin - 485) / (955 - 485)) * 100, 0, 100);
         $('hud-day-progress').style.width = `${pct}%`;
 
+        // Expanded Drawer Stats
         $('val-diligence').textContent = state.diligence;
         $('bar-diligence').style.width = `${state.diligence}%`;
-
         $('val-conduct').textContent = state.conduct;
         $('bar-conduct').style.width = `${state.conduct}%`;
-
         $('val-health').textContent = state.health;
         $('bar-health').style.width = `${state.health}%`;
-
         $('val-reputation').textContent = state.reputation;
         $('bar-reputation').style.width = `${state.reputation}%`;
-
         $('val-order').textContent = `${state.order}%`;
         $('bar-order').style.width = `${state.order}%`;
 
+        // Mini Overlay Chips on Stage
+        $('mini-diligence').textContent = state.diligence;
+        $('mini-conduct').textContent = state.conduct;
+        $('mini-health').textContent = state.health;
+        $('mini-reputation').textContent = state.reputation;
+
         $('game-personality-tag').textContent = computePersonality();
 
-        const orderBox = $('order-box');
-        const overlay = $('chaos-overlay');
+        const chaosBadge = $('stage-chaos-badge');
         const statusTxt = $('order-status-text');
-
         if (state.order >= 70) {
-          orderBox.className = 'col-span-2 sm:col-span-1 bg-purple-50 border-2 border-zinc-900 rounded-lg px-2 py-1';
-          overlay.style.opacity = '0';
-          statusTxt.textContent = '校園氣氛：秩序良好，大部分同學仍能自律學習。';
+          chaosBadge.className = 'manga-tag bg-emerald-300 text-zinc-900 px-2 py-0.5 text-[11px] sm:text-xs';
+          chaosBadge.innerHTML = `<span>☀️ 秩序 ${state.order}%・平靜</span>`;
+          statusTxt.textContent = '校園氣氛：秩序良好，同學能安心學習。';
         } else if (state.order >= 40) {
-          orderBox.className = 'col-span-2 sm:col-span-1 bg-amber-100 border-2 border-zinc-900 rounded-lg px-2 py-1';
-          overlay.style.opacity = '0.35';
-          statusTxt.textContent = '校園氣氛：開始躁動，違規行為正引發連鎖跟風！';
+          chaosBadge.className = 'manga-tag bg-amber-300 text-zinc-900 px-2 py-0.5 text-[11px] sm:text-xs';
+          chaosBadge.innerHTML = `<span>⚡ 秩序 ${state.order}%・躁動</span>`;
+          statusTxt.textContent = '校園氣氛：開始躁動，違規正引發跟風！';
         } else {
-          orderBox.className = 'col-span-2 sm:col-span-1 bg-rose-200 border-2 border-zinc-900 rounded-lg px-2 py-1 chaos-danger';
-          overlay.style.opacity = '0.85';
-          statusTxt.textContent = '校園氣氛：高度混亂！隨時發生意外反噬事件！';
+          chaosBadge.className = 'manga-tag bg-red-600 text-white px-2 py-0.5 text-[11px] sm:text-xs';
+          chaosBadge.innerHTML = `<span>🔥 秩序 ${state.order}%・混亂！</span>`;
+          statusTxt.textContent = '校園氣氛：高度混亂！隨時發生意外反噬！';
         }
       }
 
+      function switchMobileTab(tabName) {
+        document.querySelectorAll('.m-tab').forEach((b) => {
+          const active = b.dataset.mtab === tabName;
+          b.classList.toggle('bg-yellow-300', active);
+          b.classList.toggle('bg-white', !active);
+        });
+        document.querySelectorAll('.m-panel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== `mpanel-${tabName}`);
+        });
+      }
+
       function renderCampusMap() {
-        const grid = $('campus-map-grid');
-        if (!grid) return;
-        grid.innerHTML = '';
-        LOCATIONS.forEach((loc) => {
-          const count = state.npcs.filter((n) => n.location === loc.id).length + (state.location === loc.id ? 1 : 0);
-          const active = state.location === loc.id;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `manga-btn rounded-lg p-2 text-left flex items-center justify-between gap-1 ${
-            active ? 'bg-yellow-300 ring-2 ring-zinc-900' : 'bg-zinc-50 hover:bg-blue-50'
-          }`;
-          btn.innerHTML = `
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="text-lg shrink-0">${loc.emoji}</span>
-              <span class="font-black text-xs truncate">${loc.name}</span>
-            </div>
-            <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-white border border-zinc-900 shrink-0">${count}人</span>
-          `;
-          btn.addEventListener('click', () => {
-            if (state.location === loc.id) return;
-            playSound('click');
-            state.location = loc.id;
-            renderCampusMap();
-            renderLocationStage();
-            renderNearbyNPCs();
-            showToast(`已移動至「${loc.name}」`, 'info');
+        ['campus-map-mobile', 'campus-map-desktop'].forEach((gid) => {
+          const grid = $(gid);
+          if (!grid) return;
+          grid.innerHTML = '';
+          LOCATIONS.forEach((loc) => {
+            const count = state.npcs.filter((n) => n.location === loc.id).length + (state.location === loc.id ? 1 : 0);
+            const active = state.location === loc.id;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `manga-btn rounded p-2 text-left flex items-center justify-between gap-1 ${
+              active ? 'bg-yellow-300 ring-2 ring-zinc-900' : 'bg-zinc-50 hover:bg-blue-50'
+            }`;
+            btn.innerHTML = `
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="text-base shrink-0">${loc.emoji}</span>
+                <span class="font-black text-xs truncate">${loc.name}</span>
+              </div>
+              <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-white border border-zinc-900 shrink-0">${count}人</span>
+            `;
+            btn.addEventListener('click', () => {
+              if (state.location !== loc.id) {
+                playSound('click');
+                state.location = loc.id;
+                state.stageBubble = null;
+                renderCampusMap();
+                renderLocationStage();
+                renderNearbyNPCs();
+                showToast(`已抵達「${loc.name}」`, 'info');
+              }
+              // On mobile, jump right back to Actions tab so player can act immediately!
+              if (window.innerWidth < 1024) switchMobileTab('actions');
+            });
+            grid.appendChild(btn);
           });
-          grid.appendChild(btn);
         });
       }
 
       function renderLocationStage() {
         const loc = LOCATIONS.find((l) => l.id === state.location) || LOCATIONS[0];
-        $('current-loc-name').textContent = loc.name;
-        $('loc-badge').textContent = loc.name;
+        const count = state.npcs.filter((n) => n.location === loc.id).length + 1;
+        $('stage-loc-label').textContent = `${loc.emoji} ${loc.name}・${count}人`;
         $('loc-title').textContent = `${loc.name} — 自由行動`;
-        $('scene-emoji').textContent = loc.emoji;
-        $('scene-headline').textContent = `${loc.name}現場（校園秩序度 ${state.order}%）`;
-        $('scene-desc').textContent = loc.desc;
 
         const container = $('action-buttons');
         container.innerHTML = '';
-
         loc.actions.forEach((act, idx) => {
-          const isGood = act.type === 'good';
-          const isSevere = act.type === 'severe';
-          const isNeutral = act.type === 'neutral';
-          const tagColor = isGood
+          const tagColor = act.type === 'good'
             ? 'bg-emerald-300 text-zinc-900'
-            : isNeutral
+            : act.type === 'neutral'
             ? 'bg-zinc-200 text-zinc-900'
-            : isSevere
+            : act.type === 'severe'
             ? 'bg-red-600 text-white'
             : 'bg-amber-300 text-zinc-900';
 
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.disabled = state.actionCooldown > 0;
-          btn.className = `action-choice-btn manga-btn rounded-xl p-3 text-left flex flex-col justify-between bg-white hover:bg-yellow-50`;
+          btn.className = 'manga-btn rounded p-2 sm:p-2.5 text-left flex flex-col justify-between bg-white hover:bg-yellow-50 min-h-[68px]';
           btn.innerHTML = `
-            <div>
-              <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[10px] font-black px-2 py-0.5 rounded border border-zinc-900 ${tagColor}">${act.tag}</span>
-                <span class="text-[10px] font-mono font-bold text-zinc-400">[${idx + 1}]</span>
-              </div>
-              <div class="font-black text-sm text-zinc-900 leading-snug">${act.label}</div>
+            <div class="flex items-center justify-between gap-1 mb-0.5">
+              <span class="text-[10px] font-black px-1.5 py-0.5 rounded border border-zinc-900 ${tagColor}">${act.tag}</span>
+              <span class="hidden sm:inline text-[10px] font-mono font-bold text-zinc-400">[${idx + 1}]</span>
             </div>
-            <div class="text-[11px] font-bold text-zinc-500 mt-1.5 line-clamp-1">${act.rule}</div>
+            <div class="font-black text-xs sm:text-sm text-zinc-900 leading-tight">${act.label}</div>
+            <div class="hidden sm:block text-[10px] font-bold text-zinc-500 mt-1 truncate">${act.rule}</div>
           `;
           btn.addEventListener('click', () => executeAction(act));
           container.appendChild(btn);
@@ -2084,17 +1976,18 @@
         const box = $('nearby-npcs');
         if (!box) return;
         box.innerHTML = '';
-        const here = state.npcs.filter((n) => n.location === state.location).slice(0, 7);
+        const here = state.npcs.filter((n) => n.location === state.location).slice(0, 6);
         if (here.length === 0) {
-          box.innerHTML = '<span class="text-xs text-zinc-500 font-bold">這裡暫時沒有其他同學，稍等或轉去其他地點看看！</span>';
+          box.innerHTML = '<span class="text-[11px] text-zinc-500 font-bold">暫無同學在場</span>';
           return;
         }
         here.forEach((npc) => {
           const info = ARCHETYPE_INFO[npc.arch];
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `manga-btn ${info.color} px-2.5 py-1 rounded-full text-xs font-black flex items-center gap-1`;
-          btn.innerHTML = `<span>${info.emoji}</span><span>${npc.name}</span>`;
+          const npcSrc = CHAR_SPRITE_PATHS[getNpcSpriteKey(npc)];
+          btn.className = `manga-btn ${info.color} pl-1 pr-2.5 py-0.5 rounded-full text-[11px] font-black flex items-center gap-1.5 shrink-0`;
+          btn.innerHTML = `<img src="${npcSrc}" alt="${npc.name}" class="w-5 h-5 rounded-full object-cover object-top border border-zinc-900 bg-white shrink-0" /><span>${npc.name}</span>`;
           btn.addEventListener('click', () => interactWithNPC(npc));
           box.appendChild(btn);
         });
@@ -2119,6 +2012,10 @@
           state.severeCount++;
           playSound('chaos');
           showSFX(sfxText || '嚴重！', 'text-red-500');
+          const wrap = $('campus-stage-wrap');
+          wrap.classList.remove('stage-shake');
+          void wrap.offsetWidth;
+          wrap.classList.add('stage-shake');
         } else if (type === 'bad') {
           state.badCount++;
           playSound('bad');
@@ -2128,12 +2025,9 @@
           showSFX(sfxText || '呼…', 'text-sky-300');
         }
 
-        if (rule) {
-          state.ruleLog.push({ type, rule, detail: logText });
-        }
-
+        if (rule) state.ruleLog.push({ type, rule, detail: logText });
         pushPlayerLog(logText);
-        $('game-avatar-mini').innerHTML = renderStudentSVG('w-full h-full');
+        $('stage-live-ticker').textContent = `▶ ${logText}`;
         renderHUD();
         checkChaosBacklash();
       }
@@ -2141,30 +2035,31 @@
       function executeAction(act) {
         if (state.paused || state.modalPaused || state.actionCooldown > 0) return;
         applyEffects(act.effects, act.type, act.rule, act.log, act.sfx);
-
-        // Short 2.2s cooldown so players pace actions across the 5-min day
-        state.actionCooldown = 2.2;
+        state.actionCooldown = 2.0;
         renderLocationStage();
-        $('action-cooldown-label').textContent = '行動執行中…（稍候可再選）';
+        $('action-cooldown-label').textContent = '行動執行中…';
       }
 
       function openEventModal(ev) {
         state.modalPaused = true;
         $('modal-tag').textContent = ev.tag;
         $('modal-time').textContent = formatClock(state.timeMin);
-        $('modal-icon').textContent = ev.icon;
+        if (ev.portrait) {
+          $('modal-icon').innerHTML = `<img src="${ev.portrait}" alt="同學立繪" class="w-full h-full object-cover object-top rounded" />`;
+        } else {
+          $('modal-icon').textContent = ev.icon;
+        }
         $('modal-title').textContent = ev.title;
         $('modal-desc').textContent = ev.desc;
         $('modal-rule-hint').textContent = `📌 ${ev.ruleHint}`;
 
         const header = $('modal-header');
         header.className = ev.tag.includes('反噬') || ev.tag.includes('危機')
-          ? 'px-4 py-3 border-b-[3px] border-zinc-900 halftone-red flex items-center justify-between'
-          : 'px-4 py-3 border-b-[3px] border-zinc-900 halftone-yellow flex items-center justify-between';
+          ? 'px-3.5 py-2.5 border-b-[3px] border-zinc-900 screentone-red flex items-center justify-between'
+          : 'px-3.5 py-2.5 border-b-[3px] border-zinc-900 screentone-yellow flex items-center justify-between';
 
         const choicesBox = $('modal-choices');
         choicesBox.innerHTML = '';
-
         ev.choices.forEach((ch) => {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -2175,11 +2070,10 @@
             : ch.type === 'bad'
             ? 'bg-amber-50 hover:bg-amber-100'
             : 'bg-zinc-50 hover:bg-zinc-100';
-
-          btn.className = `w-full manga-btn ${bg} rounded-xl p-3 text-left flex items-center justify-between gap-2`;
+          btn.className = `w-full manga-btn ${bg} rounded p-2.5 text-left flex items-center justify-between gap-2`;
           btn.innerHTML = `
-            <span class="font-black text-sm text-zinc-900">${ch.text}</span>
-            <span class="shrink-0 text-[11px] font-black px-2 py-0.5 bg-white border border-zinc-900 rounded">${ch.tag}</span>
+            <span class="font-black text-xs sm:text-sm text-zinc-900">${ch.text}</span>
+            <span class="shrink-0 text-[10px] font-black px-1.5 py-0.5 bg-white border border-zinc-900 rounded">${ch.tag}</span>
           `;
           btn.addEventListener('click', () => {
             $('event-modal').classList.add('hidden');
@@ -2193,30 +2087,34 @@
       }
 
       // =========================================================
-      // 10. MAIN GAME LOOP (~5 MINUTES TOTAL REAL TIME)
+      // 11. MAIN GAME LOOP (~5 MINUTES REAL TIME)
       // =========================================================
-      // 08:05 (485) -> 15:55 (955) = 470 game minutes.
-      // At 1.85 game min / real sec -> ~254 real sec (~4.2 min + morning prep & event pauses ≈ 5 min!)
       const GAME_MIN_PER_SEC = 1.85;
 
       function startSimulation() {
         applyMorningChoices();
         initNPCs();
+        initStageParticles();
 
         $('screen-morning').classList.add('hidden');
         $('screen-game').classList.remove('hidden');
         $('game-player-name').textContent = state.playerName;
         $('game-avatar-mini').innerHTML = renderStudentSVG('w-full h-full');
-        $('class-feed').innerHTML = '';
+        $('class-feed-mobile').innerHTML = '';
+        $('class-feed-desktop').innerHTML = '';
         $('player-log').innerHTML = '';
+        $('stats-drawer').classList.add('hidden');
+        $('stats-arrow').textContent = '▾';
 
+        resizeStageCanvas();
         pushClassFeed('🔔 全校 35 位同學已就位，冬令上學日開始！', 'system');
-        pushPlayerLog(`於 ${formatClock(state.timeMin)} 抵達校園，開始沒有校規的一天。`);
+        pushPlayerLog(`於 ${formatClock(state.timeMin)} 抵達校園。`);
 
         renderHUD();
         renderCampusMap();
         renderLocationStage();
         renderNearbyNPCs();
+        switchMobileTab('actions');
 
         playSound('bell');
         state.running = true;
@@ -2231,34 +2129,33 @@
         const dtSec = Math.min((now - state.lastTickMs) / 1000, 0.25);
         state.lastTickMs = now;
 
+        // Always keep the top manga campus scene smoothly alive
+        renderCampusStage(dtSec, now);
+
         if (!state.paused && !state.modalPaused) {
           const prevPeriod = getCurrentPeriod().name;
           state.timeMin += dtSec * GAME_MIN_PER_SEC * state.speed;
 
-          // Action cooldown countdown
           if (state.actionCooldown > 0) {
             state.actionCooldown = Math.max(0, state.actionCooldown - dtSec * state.speed);
             if (state.actionCooldown === 0) {
-              $('action-cooldown-label').textContent = '選擇你的行動（可隨時執行）';
+              $('action-cooldown-label').textContent = '可隨時行動（快捷鍵 1–4）';
               renderLocationStage();
             }
           }
 
-          // NPC periodic simulation every ~3.2s
           state.npcTickerAcc += dtSec * state.speed;
-          if (state.npcTickerAcc >= 3.2) {
+          if (state.npcTickerAcc >= 3.1) {
             state.npcTickerAcc = 0;
             simulateNPCTick();
           }
 
-          // Period change bell
           const curPeriod = getCurrentPeriod().name;
           if (curPeriod !== prevPeriod) {
             playSound('bell');
             pushClassFeed(`🔔 鐘聲響起！進入【${curPeriod}】`, 'system');
           }
 
-          // Check scheduled events
           for (const ev of SCHEDULED_EVENTS) {
             if (state.timeMin >= ev.time && !state.triggeredEvents.has(ev.id)) {
               state.triggeredEvents.add(ev.id);
@@ -2269,7 +2166,6 @@
 
           renderHUD();
 
-          // End of school day: 15:55 (955)
           if (state.timeMin >= 955) {
             state.timeMin = 955;
             state.running = false;
@@ -2282,46 +2178,22 @@
       }
 
       // =========================================================
-      // 11. ENDING DETERMINATION (8 DISTINCT ENDINGS)
+      // 12. 8 ENDINGS & SHARE CARD GENERATOR
       // =========================================================
       function determineEnding() {
         const { diligence, conduct, health, reputation, order, legalFlag, severeCount } = state;
-
-        // 8. Tragic Legal Line
-        if (conduct < 35 || (legalFlag && conduct < 55) || severeCount >= 4) {
-          return ENDINGS[7];
-        }
-        // 7. Tragic Chaos Backlash
-        if (order <= 22 || health < 32) {
-          return ENDINGS[6];
-        }
-        // 1. Positive Top Leader
-        if (conduct >= 88 && diligence >= 82 && reputation >= 70 && order >= 68) {
-          return ENDINGS[0];
-        }
-        // 2. Positive Heart of the Team
-        if (reputation >= 74 && conduct >= 72 && health >= 65) {
-          return ENDINGS[1];
-        }
-        // 6. Cautionary Broken Trust
-        if (reputation < 38 || conduct < 52) {
-          return ENDINGS[5];
-        }
-        // 5. Cautionary Collapsed Discipline
-        if (diligence < 54 || health < 50) {
-          return ENDINGS[4];
-        }
-        // 3. Neutral Free-Spirited Creator
-        if ((state.prep.uniform !== 'neat' || state.prep.hair === 'dyed' || state.prep.coat === 'trendy') && conduct >= 55) {
-          return ENDINGS[2];
-        }
-        // 4. Neutral Drifting with the Crowd
+        if (conduct < 35 || (legalFlag && conduct < 55) || severeCount >= 4) return ENDINGS[7];
+        if (order <= 22 || health < 32) return ENDINGS[6];
+        if (conduct >= 88 && diligence >= 82 && reputation >= 70 && order >= 68) return ENDINGS[0];
+        if (reputation >= 74 && conduct >= 72 && health >= 65) return ENDINGS[1];
+        if (reputation < 38 || conduct < 52) return ENDINGS[5];
+        if (diligence < 54 || health < 50) return ENDINGS[4];
+        if ((state.prep.uniform !== 'neat' || state.prep.hair === 'dyed' || state.prep.coat === 'trendy') && conduct >= 55) return ENDINGS[2];
         return ENDINGS[3];
       }
 
       function finishSchoolDay() {
         playSound('ending');
-        $('chaos-overlay').style.opacity = '0';
         $('screen-game').classList.add('hidden');
         $('screen-ending').classList.remove('hidden');
 
@@ -2330,9 +2202,9 @@
         saveUnlockedEnding(ending.id);
 
         $('ending-image').src = ending.image;
-        $('ending-category-badge').className = `px-3 py-1 font-black text-xs sm:text-sm border-2 border-zinc-900 shadow-[2px_2px_0_#18181b] rounded ${ending.badgeClass}`;
-        $('ending-category-badge').textContent = ending.category;
-        $('ending-number-badge').textContent = `結局 ${ending.id} / 8`;
+        $('ending-category-badge').className = `manga-tag px-2.5 py-0.5 text-xs ${ending.badgeClass}`;
+        $('ending-category-badge').innerHTML = `<span>${ending.category}</span>`;
+        $('ending-number-badge').innerHTML = `<span>最終話・${ending.id}/8</span>`;
         $('ending-player-subtitle').textContent = `${state.playerName} 的升學與人生前途預測`;
         $('ending-title').textContent = ending.title;
         $('ending-story').textContent = ending.story;
@@ -2349,17 +2221,12 @@
         $('end-service-label').textContent = serviceToLabel(state.service);
 
         const totalBad = state.badCount + state.severeCount;
-        $('end-rule-counts').textContent = `合規 ${state.goodCount} 次 ｜ 違規 ${totalBad} 次`;
+        $('end-rule-counts').textContent = `合規 ${state.goodCount} ｜ 違規 ${totalBad}`;
 
-        // Hypothetical real-world school rule consequence (from 校規.pdf 丙部)
         let penaltyMsg = '✅ 按本校真實《操行分制》，你今日表現優良，可獲老師加分表揚！';
-        if (state.conduct < 35) {
-          penaltyMsg = '🚨 按本校真實《操行分制》，品行分跌破 35 分可被罰停課，嚴重違規甚至可能留級、開除學籍或觸犯法律！';
-        } else if (state.conduct < 60) {
-          penaltyMsg = '⚠️ 按本校真實《操行分制》，操行分扣至 60 分以下訓育處將安排留堂並通知家長。';
-        } else if (totalBad > 0) {
-          penaltyMsg = `📌 今日雖無校規懲罰，但你共觸犯 ${totalBad} 項《學生守則》；若在真實校園，相關行為會被扣操行／勤學分或留堂。`;
-        }
+        if (state.conduct < 35) penaltyMsg = '🚨 按本校真實《操行分制》，品行分跌破 35 分可被罰停課，嚴重違規甚至可能留級、開除學籍或觸犯法律！';
+        else if (state.conduct < 60) penaltyMsg = '⚠️ 按本校真實《操行分制》，操行分扣至 60 分以下訓育處將安排留堂並通知家長。';
+        else if (totalBad > 0) penaltyMsg = `📌 今日共觸犯 ${totalBad} 項《學生守則》；若在真實校園，相關行為會被扣操行／勤學分或留堂。`;
         $('end-hypothetical-penalty').textContent = penaltyMsg;
 
         const list = $('end-rule-list');
@@ -2367,7 +2234,7 @@
         state.ruleLog.forEach((item) => {
           const isGood = item.type === 'good';
           const card = document.createElement('div');
-          card.className = `p-2.5 rounded-lg border-2 ${isGood ? 'bg-emerald-50 border-emerald-500' : 'bg-rose-50 border-rose-500'}`;
+          card.className = `p-2 rounded border-2 ${isGood ? 'bg-emerald-50 border-emerald-500' : 'bg-rose-50 border-rose-500'}`;
           card.innerHTML = `
             <div class="font-black ${isGood ? 'text-emerald-900' : 'text-rose-900'}">${isGood ? '✅' : '❌'} ${item.rule}</div>
             <div class="text-zinc-700 mt-0.5">${item.detail}</div>
@@ -2375,12 +2242,11 @@
           list.appendChild(card);
         });
 
+        $('archive-body').classList.add('hidden');
+        $('archive-chevron').textContent = '展開 ▾';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // =========================================================
-      // 12. SOCIAL SHARE CARD GENERATOR (HTML5 CANVAS PNG)
-      // =========================================================
       function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
         let line = '';
         let curY = y;
@@ -2390,9 +2256,7 @@
             ctx.fillText(line, x, curY);
             line = ch;
             curY += lineHeight;
-          } else {
-            line = test;
-          }
+          } else line = test;
         }
         if (line) ctx.fillText(line, x, curY);
         return curY + lineHeight;
@@ -2404,50 +2268,36 @@
         const ending = state.currentEnding;
         if (!ending) return null;
 
-        // Background paper + halftone feel
         ctx.fillStyle = '#fffdf5';
         ctx.fillRect(0, 0, 1080, 1350);
-
-        // Outer manga border
         ctx.strokeStyle = '#18181b';
         ctx.lineWidth = 14;
         ctx.strokeRect(24, 24, 1032, 1302);
 
-        // Top Header Band
         ctx.fillStyle = '#facc15';
         ctx.fillRect(31, 31, 1018, 125);
         ctx.strokeStyle = '#18181b';
         ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.moveTo(31, 156);
-        ctx.lineTo(1049, 156);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(31, 156); ctx.lineTo(1049, 156); ctx.stroke();
 
         ctx.fillStyle = '#18181b';
         ctx.font = '900 44px "Noto Sans TC", "PingFang HK", sans-serif';
         ctx.fillText('《沒有校規的世界》結局成績單', 62, 108);
 
-        // Ending Illustration (16:9 box)
         const img = $('ending-image');
         const imgX = 56, imgY = 185, imgW = 968, imgH = 544;
         ctx.fillStyle = '#18181b';
         ctx.fillRect(imgX + 10, imgY + 10, imgW, imgH);
-        try {
-          ctx.drawImage(img, imgX, imgY, imgW, imgH);
-        } catch (e) {
-          ctx.fillStyle = '#27272a';
-          ctx.fillRect(imgX, imgY, imgW, imgH);
-        }
+        try { ctx.drawImage(img, imgX, imgY, imgW, imgH); } catch (e) {}
         ctx.strokeStyle = '#18181b';
         ctx.lineWidth = 6;
         ctx.strokeRect(imgX, imgY, imgW, imgH);
 
-        // Category + Title
         ctx.fillStyle = '#18181b';
         ctx.fillRect(56, 756, 260, 44);
         ctx.fillStyle = '#facc15';
         ctx.font = '900 24px "Noto Sans TC", sans-serif';
-        ctx.fillText(`${ending.category}`, 74, 787);
+        ctx.fillText(ending.category, 74, 787);
 
         ctx.fillStyle = '#18181b';
         ctx.font = '900 46px "Noto Sans TC", sans-serif';
@@ -2457,7 +2307,6 @@
         ctx.font = '700 26px "Noto Sans TC", sans-serif';
         ctx.fillText(`玩家：${state.playerName} ｜ 性格：${computePersonality()} ｜ 終場秩序度：${state.order}%`, 56, 908);
 
-        // 4 Stat Boxes
         const stats = [
           { label: '勤學等級', val: `${scoreToGrade(state.diligence)} (${state.diligence})`, bg: '#dbeafe' },
           { label: '品行等級', val: `${scoreToGrade(state.conduct)} (${state.conduct})`, bg: '#d1fae5' },
@@ -2465,40 +2314,21 @@
           { label: '校園名聲', val: `${state.reputation} / 100`, bg: '#fef3c7' }
         ];
         stats.forEach((st, i) => {
-          const bx = 56 + i * 246;
-          const by = 938;
-          ctx.fillStyle = '#18181b';
-          ctx.fillRect(bx + 5, by + 5, 228, 118);
-          ctx.fillStyle = st.bg;
-          ctx.fillRect(bx, by, 228, 118);
-          ctx.strokeStyle = '#18181b';
-          ctx.lineWidth = 4;
-          ctx.strokeRect(bx, by, 228, 118);
-
-          ctx.fillStyle = '#3f3f46';
-          ctx.font = '700 22px "Noto Sans TC", sans-serif';
-          ctx.fillText(st.label, bx + 20, by + 40);
-
-          ctx.fillStyle = '#18181b';
-          ctx.font = '900 34px "Noto Sans TC", sans-serif';
-          ctx.fillText(st.val, bx + 20, by + 92);
+          const bx = 56 + i * 246, by = 938;
+          ctx.fillStyle = '#18181b'; ctx.fillRect(bx + 5, by + 5, 228, 118);
+          ctx.fillStyle = st.bg; ctx.fillRect(bx, by, 228, 118);
+          ctx.strokeStyle = '#18181b'; ctx.lineWidth = 4; ctx.strokeRect(bx, by, 228, 118);
+          ctx.fillStyle = '#3f3f46'; ctx.font = '700 22px "Noto Sans TC", sans-serif'; ctx.fillText(st.label, bx + 20, by + 40);
+          ctx.fillStyle = '#18181b'; ctx.font = '900 34px "Noto Sans TC", sans-serif'; ctx.fillText(st.val, bx + 20, by + 92);
         });
 
-        // Reflection Speech Box
-        ctx.fillStyle = '#fef9c3';
-        ctx.fillRect(56, 1086, 968, 165);
-        ctx.strokeStyle = '#18181b';
-        ctx.lineWidth = 5;
-        ctx.strokeRect(56, 1086, 968, 165);
-
-        ctx.fillStyle = '#18181b';
-        ctx.font = '900 26px "Noto Sans TC", sans-serif';
+        ctx.fillStyle = '#fef9c3'; ctx.fillRect(56, 1086, 968, 165);
+        ctx.strokeStyle = '#18181b'; ctx.lineWidth = 5; ctx.strokeRect(56, 1086, 968, 165);
+        ctx.fillStyle = '#18181b'; ctx.font = '900 26px "Noto Sans TC", sans-serif';
         wrapCanvasText(ctx, `💡 ${ending.reflection}`, 84, 1136, 912, 42);
 
-        // Footer
-        ctx.fillStyle = '#71717a';
-        ctx.font = '700 22px "Noto Sans TC", sans-serif';
-        ctx.fillText('《沒有校規的世界》校園模擬教育遊戲・為自己的選擇負責', 56, 1296);
+        ctx.fillStyle = '#71717a'; ctx.font = '700 22px "Noto Sans TC", sans-serif';
+        ctx.fillText('《沒有校規的世界》日漫校園模擬教育遊戲・為自己的選擇負責', 56, 1296);
 
         return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
       }
@@ -2506,80 +2336,69 @@
       function getShareText() {
         const e = state.currentEnding;
         if (!e) return '';
-        return `我在《沒有校規的世界》體驗了沒有校規的一天，解鎖了【${e.category}：${e.title}】！\n勤學 ${scoreToGrade(state.diligence)}｜品行 ${scoreToGrade(state.conduct)}｜健康 ${state.health}｜名聲 ${state.reputation}｜校園秩序度 ${state.order}%\n「${e.reflection}」`;
+        return `我在《沒有校規的世界》解鎖了【${e.category}：${e.title}】！\n勤學 ${scoreToGrade(state.diligence)}｜品行 ${scoreToGrade(state.conduct)}｜健康 ${state.health}｜名聲 ${state.reputation}｜校園秩序度 ${state.order}%\n「${e.reflection}」`;
       }
 
       function copyTextFallback(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => {
-            showToast('已複製戰績文字，可直接貼上分享！', 'good');
-          }).catch(() => fallbackExecCopy(text));
-        } else {
-          fallbackExecCopy(text);
-        }
+          navigator.clipboard.writeText(text).then(() => showToast('已複製戰績文字！', 'good')).catch(() => fallbackExecCopy(text));
+        } else fallbackExecCopy(text);
       }
 
       function fallbackExecCopy(text) {
         const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('已複製戰績文字！', 'good');
-        } catch (e) {
-          showToast('複製失敗，請手動選取畫面文字。', 'warn');
-        }
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast('已複製戰績文字！', 'good'); }
+        catch (e) { showToast('複製失敗，請手動選取。', 'warn'); }
         ta.remove();
       }
 
-      // =========================================================
-      // 13. GALLERY MODAL
-      // =========================================================
       function openGallery() {
         playSound('click');
         const unlocked = getUnlockedEndings();
         const grid = $('gallery-grid');
         grid.innerHTML = '';
-
         ENDINGS.forEach((e) => {
           const isOpen = unlocked.includes(e.id);
           const card = document.createElement('div');
-          card.className = 'manga-panel-sm overflow-hidden flex flex-col bg-white';
+          card.className = 'manga-frame-sm overflow-hidden flex flex-col bg-white';
           card.innerHTML = `
             <div class="relative aspect-[16/9] bg-zinc-900 border-b-2 border-zinc-900 overflow-hidden">
               <img src="${e.image}" alt="${e.title}" class="w-full h-full object-cover ${isOpen ? '' : 'blur-md brightness-50 scale-105'}" />
-              ${!isOpen ? '<div class="absolute inset-0 flex items-center justify-center text-white font-black text-sm">🔒 尚未解鎖</div>' : ''}
-              <span class="absolute top-1.5 left-1.5 text-[10px] font-black px-2 py-0.5 rounded border border-zinc-900 ${e.badgeClass}">${e.category}</span>
+              ${!isOpen ? '<div class="absolute inset-0 flex items-center justify-center text-white font-black text-xs">🔒 尚未解鎖</div>' : ''}
+              <span class="absolute top-1 left-1 text-[10px] font-black px-1.5 py-0.5 rounded border border-zinc-900 ${e.badgeClass}">${e.category}</span>
             </div>
-            <div class="p-2.5 flex-1">
-              <div class="font-black text-xs sm:text-sm">${isOpen ? e.title : `神秘結局 #${e.id}`}</div>
-              <p class="text-[11px] text-zinc-600 mt-1 leading-snug">${isOpen ? e.reflection : '嘗試不同合規或違規路線以解鎖此結局！'}</p>
+            <div class="p-2 flex-1">
+              <div class="font-black text-xs">${isOpen ? e.title : `神秘結局 #${e.id}`}</div>
+              <p class="text-[11px] text-zinc-600 mt-0.5 leading-snug">${isOpen ? e.reflection : '嘗試不同路線以解鎖此結局！'}</p>
             </div>
           `;
           grid.appendChild(card);
         });
-
         $('gallery-modal').classList.remove('hidden');
       }
 
       // =========================================================
-      // 14. EVENT LISTENERS & INITIALIZATION
+      // 13. EVENT BINDINGS
       // =========================================================
       function toggleMute() {
         isMuted = !isMuted;
-        document.querySelectorAll('.mute-icon').forEach((el) => {
-          el.textContent = isMuted ? '🔇' : '🔊';
-        });
+        document.querySelectorAll('.mute-icon').forEach((el) => { el.textContent = isMuted ? '🔇' : '🔊'; });
         if (!isMuted) playSound('click');
       }
 
       function init() {
         updateGalleryCounters();
 
-        // Mute buttons
+        // Title intro accordion on mobile
+        $('btn-toggle-intro').addEventListener('click', () => {
+          if (window.innerWidth >= 768) return;
+          const body = $('intro-body');
+          const open = body.classList.toggle('hidden');
+          $('intro-chevron').textContent = open ? '展開 ▾' : '收起 ▲';
+        });
+
         $('btn-mute-title').addEventListener('click', toggleMute);
         $('btn-mute-game').addEventListener('click', toggleMute);
 
@@ -2612,17 +2431,30 @@
           $('screen-title').classList.add('hidden');
           $('screen-morning').classList.remove('hidden');
           updateMorningPreview();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // Morning Prep choice buttons
+        // Morning Prep Tabs
+        document.querySelectorAll('.prep-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            playSound('click');
+            const target = tab.dataset.preptab;
+            document.querySelectorAll('.prep-tab').forEach((t) => {
+              const act = t.dataset.preptab === target;
+              t.classList.toggle('bg-yellow-300', act);
+              t.classList.toggle('bg-white', !act);
+            });
+            document.querySelectorAll('.prep-panel').forEach((p) => {
+              p.classList.toggle('hidden', p.id !== `preppanel-${target}`);
+            });
+          });
+        });
+
+        // Morning Prep Choices
         document.querySelectorAll('.prep-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
             playSound('click');
             const grp = btn.dataset.group;
-            const val = btn.dataset.val;
-            state.prep[grp] = val;
-
+            state.prep[grp] = btn.dataset.val;
             document.querySelectorAll(`.prep-opt[data-group="${grp}"]`).forEach((b) => {
               b.classList.remove('bg-emerald-100', 'ring-2', 'ring-zinc-900');
               b.classList.add('bg-white');
@@ -2633,19 +2465,68 @@
           });
         });
 
-        // Go to school
-        $('btn-go-school').addEventListener('click', () => {
-          startSimulation();
+        $('btn-go-school').addEventListener('click', startSimulation);
+
+        // Collapsible Stats Drawer
+        const toggleStats = () => {
+          playSound('click');
+          const drawer = $('stats-drawer');
+          const hidden = drawer.classList.toggle('hidden');
+          $('stats-arrow').textContent = hidden ? '▾' : '▲';
+        };
+        $('btn-toggle-stats').addEventListener('click', toggleStats);
+        $('btn-close-stats').addEventListener('click', toggleStats);
+
+        // Mobile Control Tabs (Actions / Map / Feed)
+        document.querySelectorAll('.m-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            playSound('click');
+            switchMobileTab(btn.dataset.mtab);
+          });
+        });
+
+        // Desktop Right Tabs (Map / Feed)
+        document.querySelectorAll('.d-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            playSound('click');
+            const t = btn.dataset.dtab;
+            document.querySelectorAll('.d-tab').forEach((b) => {
+              const act = b.dataset.dtab === t;
+              b.classList.toggle('bg-yellow-300', act);
+              b.classList.toggle('bg-white', !act);
+            });
+            document.querySelectorAll('.d-panel').forEach((p) => {
+              p.classList.toggle('hidden', p.id !== `dpanel-${t}`);
+            });
+          });
+        });
+
+        // Interactive Tap-on-NPC directly on the Top Manga Campus Stage Canvas!
+        $('campus-stage-canvas').addEventListener('click', (e) => {
+          if (!state.running || state.paused || state.modalPaused) return;
+          const canvas = $('campus-stage-canvas');
+          const rect = canvas.getBoundingClientRect();
+          const scaleX = canvas.width / rect.width;
+          const scaleY = canvas.height / rect.height;
+          const mx = (e.clientX - rect.left) * scaleX;
+          const my = (e.clientY - rect.top) * scaleY;
+
+          for (const hb of state.hitBoxes) {
+            if (mx >= hb.x && mx <= hb.x + hb.w && my >= hb.y && my <= hb.y + hb.h) {
+              interactWithNPC(hb.npc);
+              return;
+            }
+          }
         });
 
         // Pause & Speed
         $('btn-pause').addEventListener('click', () => {
           playSound('click');
           state.paused = !state.paused;
-          $('btn-pause').textContent = state.paused ? '▶️ 繼續' : '⏸ 暫停';
+          $('btn-pause').textContent = state.paused ? '▶️' : '⏸';
           $('btn-pause').className = state.paused
-            ? 'manga-btn bg-yellow-300 px-2.5 py-1.5 rounded-lg text-xs font-black'
-            : 'manga-btn bg-zinc-100 px-2.5 py-1.5 rounded-lg text-xs font-black';
+            ? 'manga-btn bg-yellow-300 px-2 py-1 rounded text-[11px] sm:text-xs font-black'
+            : 'manga-btn bg-zinc-100 px-2 py-1 rounded text-[11px] sm:text-xs font-black';
         });
 
         $('btn-speed').addEventListener('click', () => {
@@ -2653,11 +2534,19 @@
           state.speed = state.speed === 1 ? 2 : 1;
           $('btn-speed').textContent = `${state.speed}x`;
           $('btn-speed').className = state.speed === 2
-            ? 'manga-btn bg-blue-200 px-2.5 py-1.5 rounded-lg text-xs font-black'
-            : 'manga-btn bg-white px-2.5 py-1.5 rounded-lg text-xs font-black';
+            ? 'manga-btn bg-blue-200 px-2 py-1 rounded text-[11px] sm:text-xs font-black'
+            : 'manga-btn bg-white px-2 py-1 rounded text-[11px] sm:text-xs font-black';
         });
 
-        // Gallery buttons
+        // Ending Archive Collapsible Toggle
+        $('btn-toggle-archive').addEventListener('click', () => {
+          playSound('click');
+          const body = $('archive-body');
+          const hidden = body.classList.toggle('hidden');
+          $('archive-chevron').textContent = hidden ? '展開 ▾' : '收起 ▲';
+        });
+
+        // Gallery
         $('btn-open-gallery-title').addEventListener('click', openGallery);
         $('btn-open-gallery-end').addEventListener('click', openGallery);
         $('btn-close-gallery').addEventListener('click', () => {
@@ -2665,7 +2554,7 @@
           $('gallery-modal').classList.add('hidden');
         });
 
-        // Ending Share & Download
+        // Share & Download
         $('btn-download-card').addEventListener('click', async () => {
           playSound('click');
           const blob = await buildShareCardBlob();
@@ -2674,11 +2563,9 @@
           const a = document.createElement('a');
           a.href = url;
           a.download = `沒有校規的世界_${state.playerName}_結局${state.currentEnding.id}.png`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
+          document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 2000);
-          showToast('已下載日漫結局圖卡，歡迎上載至 IG / WhatsApp 分享！', 'good');
+          showToast('已下載日漫結局圖卡！', 'good');
         });
 
         $('btn-share-social').addEventListener('click', async () => {
@@ -2694,9 +2581,7 @@
               }
               await navigator.share({ title: '《沒有校規的世界》結局成績單', text });
               return;
-            } catch (e) {
-              // User cancelled or unsupported file share -> fallback
-            }
+            } catch (e) {}
           }
           copyTextFallback(text);
         });
@@ -2706,24 +2591,20 @@
           copyTextFallback(getShareText());
         });
 
-        // Replay
         $('btn-replay').addEventListener('click', () => {
           playSound('click');
           $('screen-ending').classList.add('hidden');
           $('screen-morning').classList.remove('hidden');
           updateMorningPreview();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // Keyboard shortcuts 1-4 for actions during gameplay
+        window.addEventListener('resize', resizeStageCanvas);
+
         document.addEventListener('keydown', (e) => {
           if (!state.running || state.paused || state.modalPaused) return;
           if (['1', '2', '3', '4'].includes(e.key)) {
-            const idx = Number(e.key) - 1;
             const loc = LOCATIONS.find((l) => l.id === state.location);
-            if (loc && loc.actions[idx]) {
-              executeAction(loc.actions[idx]);
-            }
+            if (loc && loc.actions[Number(e.key) - 1]) executeAction(loc.actions[Number(e.key) - 1]);
           }
         });
       }
